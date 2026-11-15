@@ -11,3 +11,7 @@ Five canonical triage roles mapped to GitHub label strings. See `docs/agents/tri
 ### Domain docs
 
 Single-context layout: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Central Cursor skills
+
+Skills are maintained in the sibling home repository. Read [this repository's skill index](../../home/.cursor/skills/repos/admin/README.md) and [shared skills](../../home/.cursor/skills/shared) when the task matches their descriptions. Run implementation commands from this repository. Open `home` in Cursor for automatic discovery of the central library; these links alone do not install skills into a standalone session.
