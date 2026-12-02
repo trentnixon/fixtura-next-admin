@@ -1,7 +1,7 @@
 import {
   getProductionCompositionMeta,
   loadPreviewTemplateComponent
-} from "./chunk-5AWG3ZKN.mjs";
+} from "./chunk-I2ZQHXZZ.mjs";
 import {
   TEMPLATE_IDS,
   isTemplateId

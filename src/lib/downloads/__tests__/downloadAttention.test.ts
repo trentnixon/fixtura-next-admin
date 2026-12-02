@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   classifyDownloadAttention,
   downloadMatchesAttentionFilter,
+  extractErrorHandlerDetails,
   extractErrorHandlerTypes,
+  GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE,
   hasNonEmptyErrorHandler,
+  isGenericCreatorUserErrorMessage,
+  resolveDownloadAttentionErrorDisplay,
   resolveDownloadPrimaryErrorMessage,
 } from "@/lib/downloads/downloadAttention";
 
@@ -105,6 +109,15 @@ describe("resolveDownloadPrimaryErrorMessage", () => {
     ).toBe("User text");
   });
 
+  it("skips generic Creator user message in favor of errorHandler", () => {
+    expect(
+      resolveDownloadPrimaryErrorMessage(
+        GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE,
+        [{ Message: "The main function timed out", Type: "stitcher" }],
+      ),
+    ).toBe("The main function timed out");
+  });
+
   it("falls back to first non-empty errorHandler Message", () => {
     expect(
       resolveDownloadPrimaryErrorMessage(null, [
@@ -129,5 +142,52 @@ describe("extractErrorHandlerTypes", () => {
         { Type: "Storage" },
       ]),
     ).toEqual(["Render", "Storage"]);
+  });
+});
+
+describe("isGenericCreatorUserErrorMessage", () => {
+  it("recognises Creator boilerplate", () => {
+    expect(
+      isGenericCreatorUserErrorMessage(GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE),
+    ).toBe(true);
+    expect(isGenericCreatorUserErrorMessage("Custom failure")).toBe(false);
+  });
+});
+
+describe("extractErrorHandlerDetails", () => {
+  it("parses Type, Message, Chunk, and Explanation", () => {
+    expect(
+      extractErrorHandlerDetails([
+        {
+          Type: "stitcher",
+          Message: "timed out\nmissing chunk 0",
+          Chunk: 0,
+          Explanation: "Increase timeout",
+        },
+      ]),
+    ).toEqual([
+      {
+        type: "stitcher",
+        message: "timed out\nmissing chunk 0",
+        chunk: 0,
+        frame: null,
+        explanation: "Increase timeout",
+      },
+    ]);
+  });
+});
+
+describe("resolveDownloadAttentionErrorDisplay", () => {
+  it("splits generic member copy from Lambda technical detail", () => {
+    const display = resolveDownloadAttentionErrorDisplay(
+      GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE,
+      [{ Type: "stitcher", Message: "The main function timed out after 120000ms" }],
+    );
+    expect(display.genericMemberSummary).toBe(
+      GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE,
+    );
+    expect(display.memberSummary).toBe(null);
+    expect(display.technicalDetails[0]?.type).toBe("stitcher");
+    expect(display.primaryLine).toContain("timed out");
   });
 });

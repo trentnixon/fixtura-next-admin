@@ -13,7 +13,111 @@ export type DownloadAttentionFilter =
 export type DownloadErrorHandlerEntry = {
   Message?: string;
   Type?: string;
+  Chunk?: number | null;
+  Frame?: number | null;
+  Explanation?: string | null;
 };
+
+export const GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE =
+  "We encountered an issue while rendering your video.";
+
+export const GENERIC_CREATOR_IMAGE_USER_ERROR_MESSAGE =
+  "We encountered an issue while rendering your image.";
+
+export function isGenericCreatorUserErrorMessage(
+  userErrorMessage: string | null | undefined,
+): boolean {
+  const trimmed = userErrorMessage?.trim();
+  if (!trimmed) {
+    return false;
+  }
+  return (
+    trimmed === GENERIC_CREATOR_VIDEO_USER_ERROR_MESSAGE ||
+    trimmed === GENERIC_CREATOR_IMAGE_USER_ERROR_MESSAGE
+  );
+}
+
+function parseErrorHandlerEntry(entry: unknown): DownloadErrorHandlerEntry | null {
+  if (!entry || typeof entry !== "object") {
+    return null;
+  }
+  return entry as DownloadErrorHandlerEntry;
+}
+
+/** All non-empty errorHandler rows with message text (e.g. Remotion Lambda stitcher detail). */
+export function extractErrorHandlerDetails(
+  errorHandler: unknown,
+): Array<{
+  type: string | null;
+  message: string;
+  chunk: number | null;
+  frame: number | null;
+  explanation: string | null;
+}> {
+  if (!Array.isArray(errorHandler)) {
+    return [];
+  }
+  const details: Array<{
+    type: string | null;
+    message: string;
+    chunk: number | null;
+    frame: number | null;
+    explanation: string | null;
+  }> = [];
+  for (const raw of errorHandler) {
+    const entry = parseErrorHandlerEntry(raw);
+    if (!entry) {
+      continue;
+    }
+    const message = entry.Message?.trim();
+    if (!message) {
+      continue;
+    }
+    details.push({
+      type: entry.Type?.trim() ?? null,
+      message,
+      chunk: typeof entry.Chunk === "number" ? entry.Chunk : null,
+      frame: typeof entry.Frame === "number" ? entry.Frame : null,
+      explanation: entry.Explanation?.trim() ?? null,
+    });
+  }
+  return details;
+}
+
+export type DownloadAttentionErrorDisplay = {
+  /** Shown when UserErrorMessage is a specific (non-boilerplate) message. */
+  memberSummary: string | null;
+  /** Shown when Creator used the generic member-safe line but Lambda left detail in errorHandler. */
+  genericMemberSummary: string | null;
+  technicalDetails: ReturnType<typeof extractErrorHandlerDetails>;
+  /** Best single line for compact tables (unchanged semantics for custom user messages). */
+  primaryLine: string | null;
+};
+
+export function resolveDownloadAttentionErrorDisplay(
+  userErrorMessage: string | null | undefined,
+  errorHandler: unknown,
+): DownloadAttentionErrorDisplay {
+  const technicalDetails = extractErrorHandlerDetails(errorHandler);
+  const genericMemberSummary = isGenericCreatorUserErrorMessage(userErrorMessage)
+    ? userErrorMessage!.trim()
+    : null;
+  const trimmedUser = userErrorMessage?.trim();
+  const memberSummary =
+    trimmedUser && !isGenericCreatorUserErrorMessage(trimmedUser)
+      ? trimmedUser
+      : null;
+  const primaryLine = resolveDownloadPrimaryErrorMessage(
+    userErrorMessage,
+    errorHandler,
+  );
+  return {
+    memberSummary,
+    genericMemberSummary,
+    technicalDetails,
+    primaryLine,
+  };
+}
 
 export interface DownloadAttentionInput {
   hasError: boolean | null;
@@ -71,7 +175,7 @@ export function resolveDownloadPrimaryErrorMessage(
   errorHandler: unknown,
 ): string | null {
   const trimmedUser = userErrorMessage?.trim();
-  if (trimmedUser) {
+  if (trimmedUser && !isGenericCreatorUserErrorMessage(trimmedUser)) {
     return trimmedUser;
   }
   if (!Array.isArray(errorHandler)) {
