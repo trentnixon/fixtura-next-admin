@@ -41,6 +41,8 @@ import {
   assetRunTableHeaderClass,
   assetRunTableRowHoverClass,
 } from "./assetRunPageStyles";
+import { parseResultScrapeCoverage } from "@/lib/account-asset-run/resultScrapeCoverage";
+import { ResultScrapeCoverageSummary } from "./ResultScrapeCoverageSummary";
 
 function formatResultSummary(summary: Record<string, unknown> | null): string | null {
   if (!summary || Object.keys(summary).length === 0) return null;
@@ -202,6 +204,10 @@ function AccountAssetRunStepRow({
   const scopeLabel = getAccountAssetRunScopeLabel(item.scope);
   const stepIndex = getAssetRunStepIndex(item.scope);
   const summaryText = formatResultSummary(item.resultSummary);
+  const scrapeCoverage =
+    item.scope === "result_batch_scrape"
+      ? parseResultScrapeCoverage(item.resultSummary)
+      : null;
 
   return (
     <TableRow className={assetRunTableRowHoverClass}>
@@ -283,20 +289,25 @@ function AccountAssetRunStepRow({
 
       {!compact && (
         <TableCell className="max-w-[320px] py-3 align-top text-sm">
-          {summaryText ? (
-            <div>
-              <button
-                type="button"
-                className="text-xs text-brandSecondary-700 underline underline-offset-2 hover:text-brandSecondary-900"
-                onClick={() => setShowSummary((v) => !v)}
-              >
-                {showSummary ? "Hide" : "Show"} result summary
-              </button>
-              {showSummary && (
-                <pre className="mt-2 max-h-40 overflow-auto rounded border border-brandInfo-200 bg-brandInfo-50 p-2 font-mono text-[10px] text-brandPrimary-800">
-                  {summaryText}
-                </pre>
-              )}
+          {scrapeCoverage || summaryText ? (
+            <div className="space-y-2">
+              <ResultScrapeCoverageSummary coverage={scrapeCoverage} />
+              {summaryText ? (
+                <div>
+                  <button
+                    type="button"
+                    className="text-xs text-brandSecondary-700 underline underline-offset-2 hover:text-brandSecondary-900"
+                    onClick={() => setShowSummary((v) => !v)}
+                  >
+                    {showSummary ? "Hide" : "Show"} result summary
+                  </button>
+                  {showSummary && (
+                    <pre className="mt-2 max-h-40 overflow-auto rounded border border-brandInfo-200 bg-brandInfo-50 p-2 font-mono text-[10px] text-brandPrimary-800">
+                      {summaryText}
+                    </pre>
+                  )}
+                </div>
+              ) : null}
             </div>
           ) : (
             <span className="text-muted-foreground">—</span>
