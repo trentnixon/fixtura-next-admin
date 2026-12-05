@@ -41,7 +41,10 @@ import {
   assetRunTableHeaderClass,
   assetRunTableRowHoverClass,
 } from "./assetRunPageStyles";
-import { parseResultScrapeCoverage } from "@/lib/account-asset-run/resultScrapeCoverage";
+import {
+  isIncompleteResultScrapeStep,
+  parseResultScrapeCoverage,
+} from "@/lib/account-asset-run/resultScrapeCoverage";
 import { ResultScrapeCoverageSummary } from "./ResultScrapeCoverageSummary";
 
 function formatResultSummary(summary: Record<string, unknown> | null): string | null {
@@ -153,6 +156,7 @@ export function AccountAssetRunStepsTable({
                   item={step.item}
                   compact={compact}
                   timing={stepTimings.get(step.item.id)}
+                  runStatus={run?.status ?? null}
                 />
               ) : (
                 <AccountAssetRunGuardBlockedStepRow
@@ -195,10 +199,12 @@ function AccountAssetRunStepRow({
   item,
   compact,
   timing,
+  runStatus = null,
 }: {
   item: AccountAssetRunItem;
   compact: boolean;
   timing?: ResolvedAssetRunStepTiming;
+  runStatus?: string | null;
 }) {
   const [showSummary, setShowSummary] = useState(false);
   const scopeLabel = getAccountAssetRunScopeLabel(item.scope);
@@ -208,6 +214,13 @@ function AccountAssetRunStepRow({
     item.scope === "result_batch_scrape"
       ? parseResultScrapeCoverage(item.resultSummary)
       : null;
+  const incompleteStep =
+    item.scope === "result_batch_scrape" &&
+    isIncompleteResultScrapeStep({
+      runStatus,
+      itemStatus: item.status,
+      coverage: scrapeCoverage,
+    });
 
   return (
     <TableRow className={assetRunTableRowHoverClass}>
@@ -289,9 +302,12 @@ function AccountAssetRunStepRow({
 
       {!compact && (
         <TableCell className="max-w-[320px] py-3 align-top text-sm">
-          {scrapeCoverage || summaryText ? (
+          {scrapeCoverage || summaryText || incompleteStep ? (
             <div className="space-y-2">
-              <ResultScrapeCoverageSummary coverage={scrapeCoverage} />
+              <ResultScrapeCoverageSummary
+                coverage={scrapeCoverage}
+                incompleteStep={incompleteStep}
+              />
               {summaryText ? (
                 <div>
                   <button

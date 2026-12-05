@@ -64,4 +64,51 @@ describe("ResultScrapeCoverageSummary", () => {
     expect(screen.getByText("Gap fixture IDs")).toBeInTheDocument();
     expect(screen.getByText("None")).toBeInTheDocument();
   });
+
+  it("shows scraped percent vs selected when both counts exist", () => {
+    render(<ResultScrapeCoverageSummary coverage={terminalWithGaps} />);
+
+    expect(screen.getByText("Scraped of selected")).toBeInTheDocument();
+    expect(screen.getByText("50%")).toBeInTheDocument();
+    expect(screen.getByText("Readiness results")).toBeInTheDocument();
+    expect(screen.queryByText(/readiness.*%/i)).not.toBeInTheDocument();
+  });
+
+  it("omits scraped percent for discovery-only coverage", () => {
+    render(<ResultScrapeCoverageSummary coverage={discoveryOnly} />);
+
+    expect(screen.queryByText("Scraped of selected")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^\d+%$/)).not.toBeInTheDocument();
+  });
+
+  it("shows incomplete-step warning when flagged for missing terminal coverage", () => {
+    render(
+      <ResultScrapeCoverageSummary
+        coverage={discoveryOnly}
+        incompleteStep
+      />,
+    );
+
+    expect(
+      screen.getByText(/result scrape step is incomplete/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/does not mean workers are still actively scraping/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Readiness results")).toBeInTheDocument();
+    expect(screen.queryByText("Scraped of selected")).not.toBeInTheDocument();
+  });
+
+  it("hides incomplete-step warning when not flagged", () => {
+    render(
+      <ResultScrapeCoverageSummary
+        coverage={terminalAllScraped}
+        incompleteStep={false}
+      />,
+    );
+
+    expect(
+      screen.queryByText(/result scrape step is incomplete/i),
+    ).not.toBeInTheDocument();
+  });
 });

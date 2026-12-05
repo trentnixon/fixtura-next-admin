@@ -75,3 +75,70 @@ export function parseResultScrapeCoverage(
 
   return coverage;
 }
+
+/**
+ * Scraped success rate vs selected (denominator = selectedCount).
+ * Returns null when either count is missing or selected is zero.
+ */
+export function formatScrapedPercent(
+  selectedCount: number | null | undefined,
+  scrapedCount: number | null | undefined,
+): string | null {
+  if (
+    selectedCount == null ||
+    scrapedCount == null ||
+    !Number.isFinite(selectedCount) ||
+    !Number.isFinite(scrapedCount) ||
+    selectedCount <= 0
+  ) {
+    return null;
+  }
+  const pct = Math.round((scrapedCount / selectedCount) * 100);
+  return `${pct}%`;
+}
+
+const PAST_SCRAPE_RUN_STATUSES = new Set([
+  "creating_assets",
+  "completed",
+  "failed",
+  "cancelled",
+]);
+
+const NON_TERMINAL_ITEM_STATUSES = new Set([
+  "pending",
+  "queued",
+  "running",
+]);
+
+/**
+ * True when the run has left the scrape stage but the result step is still
+ * non-terminal or lacks terminal coverage (scrapedCount).
+ */
+export function isIncompleteResultScrapeStep(input: {
+  runStatus: string | null | undefined;
+  itemStatus: string | null | undefined;
+  coverage: ResultScrapeCoverage | null;
+}): boolean {
+  const runStatus = String(input.runStatus ?? "");
+  if (!PAST_SCRAPE_RUN_STATUSES.has(runStatus)) {
+    return false;
+  }
+
+  const itemStatus = String(input.itemStatus ?? "");
+  if (NON_TERMINAL_ITEM_STATUSES.has(itemStatus)) {
+    return true;
+  }
+
+  // Legacy / non-v2.2 summaries have no coverage object — omit warning.
+  // Warn only when discovery coverage exists but terminal scrapedCount never landed.
+  const coverage = input.coverage;
+  if (!coverage) {
+    return false;
+  }
+  const hasDiscoverySignal =
+    coverage.readinessResultsCount != null || coverage.selectedCount != null;
+  if (!hasDiscoverySignal) {
+    return false;
+  }
+  return coverage.scrapedCount == null;
+}

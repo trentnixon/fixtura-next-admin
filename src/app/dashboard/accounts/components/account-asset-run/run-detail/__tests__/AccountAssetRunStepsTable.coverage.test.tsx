@@ -47,6 +47,8 @@ describe("AccountAssetRunStepsTable coverage display", () => {
     expect(screen.getByText("Readiness results")).toBeInTheDocument();
     expect(screen.getByText("Selected")).toBeInTheDocument();
     expect(screen.getByText("Scraped")).toBeInTheDocument();
+    expect(screen.getByText("Scraped of selected")).toBeInTheDocument();
+    expect(screen.getByText("50%")).toBeInTheDocument();
     expect(screen.getByText("Selected not scraped")).toBeInTheDocument();
     expect(screen.getByText("Gap fixture IDs")).toBeInTheDocument();
     expect(screen.getByText("102")).toBeInTheDocument();
@@ -71,6 +73,36 @@ describe("AccountAssetRunStepsTable coverage display", () => {
 
     expect(screen.queryByText("Readiness results")).not.toBeInTheDocument();
     expect(screen.queryByText("Selected")).not.toBeInTheDocument();
+    expect(screen.queryByText("Scraped of selected")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /show result summary/i })).toBeInTheDocument();
+  });
+
+  it("warns when completed run still has a non-terminal result step", () => {
+    render(
+      <AccountAssetRunStepsTable
+        variant="full"
+        run={{
+          status: "completed",
+          startedAt: null,
+          completedAt: "2026-12-05T01:00:00.000Z",
+          failedAt: null,
+        }}
+        items={[
+          item({
+            id: 3,
+            scope: "result_batch_scrape",
+            status: "running",
+            resultSummary: {
+              readinessResultsCount: 51,
+              selectedCount: 2,
+            },
+          }),
+        ]}
+      />,
+    );
+
+    expect(
+      screen.getByText(/result scrape step is incomplete/i),
+    ).toBeInTheDocument();
   });
 });

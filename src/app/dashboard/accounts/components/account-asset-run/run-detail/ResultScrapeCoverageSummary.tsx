@@ -1,11 +1,14 @@
-import type { ResultScrapeCoverage } from "@/lib/account-asset-run/resultScrapeCoverage";
+import {
+  formatScrapedPercent,
+  type ResultScrapeCoverage,
+} from "@/lib/account-asset-run/resultScrapeCoverage";
 
 function CoverageStat({
   label,
   value,
 }: {
   label: string;
-  value: number;
+  value: number | string;
 }) {
   return (
     <div className="min-w-[4.5rem]">
@@ -25,23 +28,47 @@ function CoverageStat({
  */
 export function ResultScrapeCoverageSummary({
   coverage,
+  incompleteStep = false,
 }: {
   coverage: ResultScrapeCoverage | null;
+  incompleteStep?: boolean;
 }) {
-  if (!coverage) return null;
+  const scrapedPercent = coverage
+    ? formatScrapedPercent(coverage.selectedCount, coverage.scrapedCount)
+    : null;
 
   const showDiscovery =
-    coverage.readinessResultsCount != null || coverage.selectedCount != null;
+    coverage != null &&
+    (coverage.readinessResultsCount != null || coverage.selectedCount != null);
   const showTerminal =
-    coverage.scrapedCount != null ||
-    coverage.nonScrapedSelectedCount != null ||
-    coverage.gapFixtureIds != null;
+    coverage != null &&
+    (coverage.scrapedCount != null ||
+      coverage.nonScrapedSelectedCount != null ||
+      coverage.gapFixtureIds != null ||
+      scrapedPercent != null);
 
-  if (!showDiscovery && !showTerminal) return null;
+  if (!coverage && !incompleteStep) return null;
+  if (coverage && !showDiscovery && !showTerminal && !incompleteStep) {
+    return null;
+  }
 
   return (
     <div className="space-y-2 rounded border border-brandInfo-200 bg-brandInfo-50 p-2 text-xs text-brandPrimary-800">
-      {showDiscovery && (
+      {incompleteStep && (
+        <div
+          role="status"
+          className="rounded border border-amber-300 bg-amber-50 px-2 py-1.5 text-[11px] text-amber-950"
+        >
+          <div className="font-semibold">Result scrape step is incomplete</div>
+          <p className="mt-0.5 leading-snug">
+            The run has moved past scraping, but this step is still non-terminal
+            or missing scraped coverage. A <span className="font-medium">running</span>{" "}
+            badge here does not mean workers are still actively scraping.
+          </p>
+        </div>
+      )}
+
+      {showDiscovery && coverage && (
         <div className="flex flex-wrap gap-4">
           {coverage.readinessResultsCount != null && (
             <CoverageStat
@@ -55,11 +82,14 @@ export function ResultScrapeCoverageSummary({
         </div>
       )}
 
-      {showTerminal && (
+      {showTerminal && coverage && (
         <div className="space-y-1.5">
           <div className="flex flex-wrap gap-4">
             {coverage.scrapedCount != null && (
               <CoverageStat label="Scraped" value={coverage.scrapedCount} />
+            )}
+            {scrapedPercent != null && (
+              <CoverageStat label="Scraped of selected" value={scrapedPercent} />
             )}
             {coverage.nonScrapedSelectedCount != null && (
               <CoverageStat
