@@ -33,9 +33,11 @@ import {
 } from "@/lib/account-asset-run/displayRules";
 import {
   buildGlobalV22SlotVisibility,
+  canRecoverGlobalV22ResultScrape,
   getGlobalV22GuardBlockedWithoutResultItem,
   readGlobalV22SlotHolderRunId,
 } from "@/lib/account-asset-run/globalV22Guard";
+import { RecoverResultScrapeButton } from "@/app/dashboard/accounts/components/account-asset-run/run-detail/RecoverResultScrapeButton";
 import { getAccountPagePath } from "@/lib/account-health/accountRoutes";
 import type { AccountAssetRunAccountOrgType } from "@/lib/account-asset-run/accountRoutes";
 import { cn } from "@/lib/utils";
@@ -271,8 +273,23 @@ export function AccountAssetRunDetailClient({
 
         {slotVisibility?.kind === "slot_holder" && (
           <div className="mb-6 rounded-md border border-brandInfo-200 bg-brandInfo-50 px-4 py-3 text-sm text-brandInfo-950">
-            <span className="font-medium">Slot holder</span> — this run holds the
-            Global v2.2 result scrape slot ({slotVisibility.label}).
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p>
+                <span className="font-medium">Slot holder</span> — this run holds
+                the Global v2.2 result scrape slot ({slotVisibility.label}). Try
+                recover to wake the orchestrator and reconcile the result scrape.
+              </p>
+              {canRecoverGlobalV22ResultScrape({
+                runId: run.id,
+                summary: run.summary,
+                slotHolderRunId,
+              }) ? (
+                <RecoverResultScrapeButton
+                  runId={run.id}
+                  accountId={run.accountId}
+                />
+              ) : null}
+            </div>
           </div>
         )}
 

@@ -113,6 +113,15 @@ export function readGlobalV22SlotHolderAccountId(
   return readPositiveInt(meta?.globalV22SlotHolderAccountId);
 }
 
+/** Recover mutate is only offered on the current Global v2.2 slot holder. */
+export function canRecoverGlobalV22ResultScrape(input: {
+  runId: number;
+  summary: Record<string, unknown> | null | undefined;
+  slotHolderRunId: number | null | undefined;
+}): boolean {
+  return buildGlobalV22SlotVisibility(input)?.kind === "slot_holder";
+}
+
 function itemsToDisplaySteps(
   items: AccountAssetRunItem[]
 ): AccountAssetRunDisplayStep[] {

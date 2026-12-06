@@ -170,6 +170,18 @@ export type AccountAssetRunTriggerEnvelope =
   | { data: AccountAssetRunTriggerQueuedBody }
   | { data: AccountAssetRunTriggerBlockingBody };
 
+/** POST /account-asset-runs/:id/recover-result-scrape */
+export type AccountAssetRunRecoverResultScrapeBody = {
+  status: "recovered";
+  runId: number;
+  orchestrator?: Record<string, unknown>;
+  reconcile?: Record<string, unknown>;
+};
+
+export type AccountAssetRunRecoverResultScrapeResponse = {
+  data: AccountAssetRunRecoverResultScrapeBody;
+};
+
 /** GET /account-asset-runs/render-activity query params */
 export type AccountAssetRunRenderActivityParams = {
   from?: string;

@@ -27,5 +27,8 @@ describe("AccountAssetRunGlobalV22GuardBanner", () => {
       "href",
       expect.stringContaining("/dashboard/accounts/asset-runs/599"),
     );
+    expect(
+      screen.queryByRole("button", { name: /try recover/i }),
+    ).not.toBeInTheDocument();
   });
 });

@@ -3,6 +3,7 @@ import type { AccountAssetRunItem } from "@/types/accountAssetRun";
 import {
   buildAssetRunDisplaySteps,
   buildGlobalV22SlotVisibility,
+  canRecoverGlobalV22ResultScrape,
   formatGlobalV22GuardReason,
   getGlobalV22GuardBlockedWithoutResultItem,
   parseGlobalV22GuardBlocked,
@@ -176,5 +177,31 @@ describe("readGlobalV22SlotHolderRunId", () => {
     ).toBe(599);
     expect(readGlobalV22SlotHolderRunId({ globalV22SlotHolderRunId: 0 })).toBeNull();
     expect(readGlobalV22SlotHolderRunId(null)).toBeNull();
+  });
+});
+
+describe("canRecoverGlobalV22ResultScrape", () => {
+  it("allows recover only on the slot holder", () => {
+    expect(
+      canRecoverGlobalV22ResultScrape({
+        runId: 599,
+        summary: null,
+        slotHolderRunId: 599,
+      }),
+    ).toBe(true);
+    expect(
+      canRecoverGlobalV22ResultScrape({
+        runId: 700,
+        summary: guardSummary,
+        slotHolderRunId: 599,
+      }),
+    ).toBe(false);
+    expect(
+      canRecoverGlobalV22ResultScrape({
+        runId: 700,
+        summary: null,
+        slotHolderRunId: null,
+      }),
+    ).toBe(false);
   });
 });
