@@ -20,7 +20,12 @@ import {
   isAssetRunActive,
   sortAssetRunItems,
 } from "@/lib/account-asset-run/displayRules";
-import { getGlobalV22GuardBlockedWithoutResultItem } from "@/lib/account-asset-run/globalV22Guard";
+import {
+  buildGlobalV22SlotVisibility,
+  getGlobalV22GuardBlockedWithoutResultItem,
+  readGlobalV22SlotHolderAccountId,
+  readGlobalV22SlotHolderRunId,
+} from "@/lib/account-asset-run/globalV22Guard";
 import type { AccountAssetRunDetail } from "@/types/accountAssetRun";
 import {
   getAccountAssetRunDetailHref,
@@ -46,11 +51,20 @@ export default function AccountAssetRunPanel({
     useAccountAssetRunLatest(accountId);
 
   const latest = data?.data ?? null;
+  const slotHolderRunId = readGlobalV22SlotHolderRunId(data?.meta);
+  const slotHolderAccountId = readGlobalV22SlotHolderAccountId(data?.meta);
   const latestGlobalV22Guard = latest
     ? getGlobalV22GuardBlockedWithoutResultItem(
         latest.items ?? [],
         latest.summary
       )
+    : null;
+  const slotVisibility = latest
+    ? buildGlobalV22SlotVisibility({
+        runId: latest.id,
+        summary: latest.summary,
+        slotHolderRunId,
+      })
     : null;
   const liveRun = latest !== null && isAssetRunActive(latest.status);
   const nowMs = useLiveRunClock(liveRun);
@@ -112,6 +126,34 @@ export default function AccountAssetRunPanel({
           </p>
         ) : (
           <>
+            {slotVisibility && (
+              <p
+                className={cn(
+                  "mb-3 rounded-md border px-3 py-2 text-sm",
+                  slotVisibility.kind === "blocked_by"
+                    ? "border-brandWarning-200 bg-brandWarning-50 text-brandWarning-950"
+                    : "border-brandInfo-200 bg-brandInfo-50 text-brandInfo-950",
+                )}
+              >
+                {slotVisibility.label}
+                {slotVisibility.kind === "blocked_by" ? (
+                  <>
+                    {" "}
+                    <Link
+                      href={getAccountAssetRunDetailHref(
+                        slotVisibility.runId,
+                        slotHolderAccountId ?? accountId,
+                        accountType,
+                      )}
+                      className="font-medium underline underline-offset-2"
+                    >
+                      Open slot holder
+                    </Link>
+                  </>
+                ) : null}
+              </p>
+            )}
+
             <PanelBlockingLine run={latest} />
 
             {latestGlobalV22Guard && (

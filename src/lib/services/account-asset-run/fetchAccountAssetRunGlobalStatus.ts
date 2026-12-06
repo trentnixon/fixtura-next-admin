@@ -27,7 +27,7 @@ export async function fetchAccountAssetRunGlobalStatus(
       console.warn(
         "[fetchAccountAssetRunGlobalStatus] GET /account-asset-runs/status returned 404 — returning empty list (CMS route may be missing or base URL misconfigured)."
       );
-      return { data: [] };
+      return { data: [], meta: { globalV22SlotHolderRunId: null } };
     }
     throw new Error(extractAccountAssetRunErrorMessage(error));
   }

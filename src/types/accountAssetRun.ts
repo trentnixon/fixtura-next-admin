@@ -73,12 +73,19 @@ export type AccountAssetRunDetail = {
   items?: AccountAssetRunItem[];
 };
 
+export type AccountAssetRunGlobalStatusMeta = {
+  globalV22SlotHolderRunId?: number | null;
+  globalV22SlotHolderAccountId?: number | null;
+};
+
 export type AccountAssetRunDetailResponse = {
   data: AccountAssetRunDetail;
+  meta?: AccountAssetRunGlobalStatusMeta;
 };
 
 export type AccountAssetRunLatestResponse = {
   data: AccountAssetRunDetail | null;
+  meta?: AccountAssetRunGlobalStatusMeta;
 };
 
 /** Slim rows from GET /account-asset-runs/status — no items, narrower timestamps */
@@ -103,6 +110,7 @@ export type AccountAssetRunListRow = {
 
 export type AccountAssetRunGlobalStatusResponse = {
   data: AccountAssetRunListRow[];
+  meta?: AccountAssetRunGlobalStatusMeta;
 };
 
 export type AccountAssetRunTriggerMode = "asset_only" | "full";

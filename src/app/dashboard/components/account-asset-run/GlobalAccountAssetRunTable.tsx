@@ -22,6 +22,7 @@ import {
   isAssetRunActive,
 } from "@/lib/account-asset-run/displayRules";
 import { getAccountAssetRunDetailHref } from "@/lib/account-asset-run/accountRoutes";
+import { buildGlobalV22SlotVisibility } from "@/lib/account-asset-run/globalV22Guard";
 import type { AccountAssetRunListRow } from "@/types/accountAssetRun";
 import { useLiveRunClock } from "@/hooks/account-asset-run/useLiveRunClock";
 
@@ -34,11 +35,16 @@ interface GlobalAccountAssetRunTableProps {
   rows: AccountAssetRunListRow[];
   /** Show started + duration columns (renders ops view) */
   showDuration?: boolean;
+  /** Current Global v2.2 result scrape slot holder from CMS list meta */
+  slotHolderRunId?: number | null;
+  slotHolderAccountId?: number | null;
 }
 
 export function GlobalAccountAssetRunTable({
   rows,
   showDuration = false,
+  slotHolderRunId = null,
+  slotHolderAccountId = null,
 }: GlobalAccountAssetRunTableProps) {
   const hasActive = rows.some((r) => isAssetRunActive(r.status));
   const nowMs = useLiveRunClock(showDuration && hasActive);
@@ -53,6 +59,7 @@ export function GlobalAccountAssetRunTable({
             <TableHead>Scheduler</TableHead>
             <TableHead>Render</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead>v2.2 slot</TableHead>
             {showDuration && <TableHead>Duration</TableHead>}
             <TableHead>Mode</TableHead>
             <TableHead>Scheduled</TableHead>
@@ -65,7 +72,7 @@ export function GlobalAccountAssetRunTable({
           {rows.length === 0 ? (
             <TableRow>
               <TableCell
-                colSpan={showDuration ? 11 : 9}
+                colSpan={showDuration ? 12 : 10}
                 className="text-muted-foreground"
               >
                 No recent asset runs.
@@ -125,6 +132,45 @@ export function GlobalAccountAssetRunTable({
                     >
                       {run.status}
                     </Badge>
+                  </TableCell>
+                  <TableCell className="text-sm">
+                    {(() => {
+                      const visibility = buildGlobalV22SlotVisibility({
+                        runId: run.id,
+                        summary: run.summary,
+                        slotHolderRunId,
+                      });
+                      if (!visibility) {
+                        return (
+                          <span className="text-muted-foreground">—</span>
+                        );
+                      }
+                      const linkAccountId =
+                        visibility.kind === "blocked_by" &&
+                        slotHolderAccountId != null
+                          ? slotHolderAccountId
+                          : run.accountId;
+                      const href = getAccountAssetRunDetailHref(
+                        visibility.runId,
+                        linkAccountId,
+                        run.accountType === "club" ||
+                          run.accountType === "association"
+                          ? run.accountType
+                          : undefined,
+                      );
+                      return (
+                        <Link
+                          href={href}
+                          className={
+                            visibility.kind === "blocked_by"
+                              ? "text-xs font-medium text-brandWarning-900 underline underline-offset-2"
+                              : "text-xs font-medium text-brandInfo-900 underline underline-offset-2"
+                          }
+                        >
+                          {visibility.label}
+                        </Link>
+                      );
+                    })()}
                   </TableCell>
                   {showDuration && (
                     <TableCell className="whitespace-nowrap text-sm tabular-nums">

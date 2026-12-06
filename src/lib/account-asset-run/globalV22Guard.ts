@@ -68,6 +68,51 @@ export function formatGlobalV22GuardReason(reason: string): string {
   return GLOBAL_V22_GUARD_REASON_LABELS[reason] ?? reason.replace(/_/g, " ");
 }
 
+export type GlobalV22SlotVisibility =
+  | { kind: "slot_holder"; runId: number; label: string }
+  | { kind: "blocked_by"; runId: number; label: string };
+
+/**
+ * Chip props for list/panel: slot holder vs guard-blocked. Null for legacy/healthy.
+ */
+export function buildGlobalV22SlotVisibility(input: {
+  runId: number;
+  summary: Record<string, unknown> | null | undefined;
+  slotHolderRunId: number | null | undefined;
+}): GlobalV22SlotVisibility | null {
+  const guard = parseGlobalV22GuardBlocked(input.summary ?? null);
+  if (guard?.blockingRunId != null) {
+    return {
+      kind: "blocked_by",
+      runId: guard.blockingRunId,
+      label: `Blocked by #${guard.blockingRunId}`,
+    };
+  }
+
+  const holderId = readPositiveInt(input.slotHolderRunId);
+  if (holderId != null && holderId === input.runId) {
+    return {
+      kind: "slot_holder",
+      runId: holderId,
+      label: `v2.2 slot: Run #${holderId}`,
+    };
+  }
+
+  return null;
+}
+
+export function readGlobalV22SlotHolderRunId(
+  meta: { globalV22SlotHolderRunId?: unknown } | null | undefined,
+): number | null {
+  return readPositiveInt(meta?.globalV22SlotHolderRunId);
+}
+
+export function readGlobalV22SlotHolderAccountId(
+  meta: { globalV22SlotHolderAccountId?: unknown } | null | undefined,
+): number | null {
+  return readPositiveInt(meta?.globalV22SlotHolderAccountId);
+}
+
 function itemsToDisplaySteps(
   items: AccountAssetRunItem[]
 ): AccountAssetRunDisplayStep[] {

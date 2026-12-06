@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { AccountAssetRunItem } from "@/types/accountAssetRun";
 import {
   buildAssetRunDisplaySteps,
+  buildGlobalV22SlotVisibility,
   formatGlobalV22GuardReason,
   getGlobalV22GuardBlockedWithoutResultItem,
   parseGlobalV22GuardBlocked,
+  readGlobalV22SlotHolderRunId,
 } from "@/lib/account-asset-run/globalV22Guard";
 
 const guardSummary = {
@@ -117,5 +119,62 @@ describe("getGlobalV22GuardBlockedWithoutResultItem", () => {
       item({ id: 3, scope: "result_batch_scrape", status: "running" }),
     ];
     expect(getGlobalV22GuardBlockedWithoutResultItem(items, guardSummary)).toBeNull();
+  });
+});
+
+describe("buildGlobalV22SlotVisibility", () => {
+  it("returns blocked_by when guard metadata is present", () => {
+    expect(
+      buildGlobalV22SlotVisibility({
+        runId: 700,
+        summary: guardSummary,
+        slotHolderRunId: 599,
+      }),
+    ).toEqual({
+      kind: "blocked_by",
+      runId: 548,
+      label: "Blocked by #548",
+    });
+  });
+
+  it("returns slot_holder when this run holds the global slot", () => {
+    expect(
+      buildGlobalV22SlotVisibility({
+        runId: 599,
+        summary: null,
+        slotHolderRunId: 599,
+      }),
+    ).toEqual({
+      kind: "slot_holder",
+      runId: 599,
+      label: "v2.2 slot: Run #599",
+    });
+  });
+
+  it("returns null for legacy or unrelated healthy runs", () => {
+    expect(
+      buildGlobalV22SlotVisibility({
+        runId: 700,
+        summary: { mode: "full" },
+        slotHolderRunId: 599,
+      }),
+    ).toBeNull();
+    expect(
+      buildGlobalV22SlotVisibility({
+        runId: 700,
+        summary: null,
+        slotHolderRunId: null,
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("readGlobalV22SlotHolderRunId", () => {
+  it("parses meta.globalV22SlotHolderRunId", () => {
+    expect(
+      readGlobalV22SlotHolderRunId({ globalV22SlotHolderRunId: 599 }),
+    ).toBe(599);
+    expect(readGlobalV22SlotHolderRunId({ globalV22SlotHolderRunId: 0 })).toBeNull();
+    expect(readGlobalV22SlotHolderRunId(null)).toBeNull();
   });
 });

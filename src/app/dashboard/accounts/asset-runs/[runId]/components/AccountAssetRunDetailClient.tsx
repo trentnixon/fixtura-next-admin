@@ -31,7 +31,11 @@ import {
   isAssetRunActive,
   sortAssetRunItems,
 } from "@/lib/account-asset-run/displayRules";
-import { getGlobalV22GuardBlockedWithoutResultItem } from "@/lib/account-asset-run/globalV22Guard";
+import {
+  buildGlobalV22SlotVisibility,
+  getGlobalV22GuardBlockedWithoutResultItem,
+  readGlobalV22SlotHolderRunId,
+} from "@/lib/account-asset-run/globalV22Guard";
 import { getAccountPagePath } from "@/lib/account-health/accountRoutes";
 import type { AccountAssetRunAccountOrgType } from "@/lib/account-asset-run/accountRoutes";
 import { cn } from "@/lib/utils";
@@ -51,6 +55,7 @@ export function AccountAssetRunDetailClient({
     useAccountAssetRunStatus(runId);
 
   const run = data?.data;
+  const slotHolderRunId = readGlobalV22SlotHolderRunId(data?.meta);
   const liveRun = run != null && isAssetRunActive(run.status);
   const nowMs = useLiveRunClock(liveRun);
 
@@ -153,6 +158,11 @@ export function AccountAssetRunDetailClient({
     sortedItems,
     run.summary
   );
+  const slotVisibility = buildGlobalV22SlotVisibility({
+    runId: run.id,
+    summary: run.summary,
+    slotHolderRunId,
+  });
   const blockingItem = deriveBlockingItem(run);
   const summaryMeta = getAssetRunSummaryMeta(run.summary);
   const org = accountDetailsData?.data?.accountOrganisationDetails;
@@ -258,6 +268,13 @@ export function AccountAssetRunDetailClient({
         )}
 
         {blockingItem && <AccountAssetRunBlockingCard item={blockingItem} />}
+
+        {slotVisibility?.kind === "slot_holder" && (
+          <div className="mb-6 rounded-md border border-brandInfo-200 bg-brandInfo-50 px-4 py-3 text-sm text-brandInfo-950">
+            <span className="font-medium">Slot holder</span> — this run holds the
+            Global v2.2 result scrape slot ({slotVisibility.label}).
+          </div>
+        )}
 
         {globalV22Guard && (
           <AccountAssetRunGlobalV22GuardBanner
