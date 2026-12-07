@@ -33,11 +33,13 @@ import {
 } from "@/lib/account-asset-run/displayRules";
 import {
   buildGlobalV22SlotVisibility,
+  canForceReleaseGlobalV22Slot,
   canRecoverGlobalV22ResultScrape,
   getGlobalV22GuardBlockedWithoutResultItem,
   readGlobalV22SlotHolderRunId,
 } from "@/lib/account-asset-run/globalV22Guard";
 import { RecoverResultScrapeButton } from "@/app/dashboard/accounts/components/account-asset-run/run-detail/RecoverResultScrapeButton";
+import { ForceReleaseV22SlotButton } from "@/app/dashboard/accounts/components/account-asset-run/run-detail/ForceReleaseV22SlotButton";
 import { getAccountPagePath } from "@/lib/account-health/accountRoutes";
 import type { AccountAssetRunAccountOrgType } from "@/lib/account-asset-run/accountRoutes";
 import { cn } from "@/lib/utils";
@@ -278,17 +280,30 @@ export function AccountAssetRunDetailClient({
                 <span className="font-medium">Slot holder</span> — this run holds
                 the Global v2.2 result scrape slot ({slotVisibility.label}). Try
                 recover to wake the orchestrator and reconcile the result scrape.
+                Force-release only when recover is not enough.
               </p>
-              {canRecoverGlobalV22ResultScrape({
-                runId: run.id,
-                summary: run.summary,
-                slotHolderRunId,
-              }) ? (
-                <RecoverResultScrapeButton
-                  runId={run.id}
-                  accountId={run.accountId}
-                />
-              ) : null}
+              <div className="flex flex-wrap items-center gap-2">
+                {canRecoverGlobalV22ResultScrape({
+                  runId: run.id,
+                  summary: run.summary,
+                  slotHolderRunId,
+                }) ? (
+                  <RecoverResultScrapeButton
+                    runId={run.id}
+                    accountId={run.accountId}
+                  />
+                ) : null}
+                {canForceReleaseGlobalV22Slot({
+                  runId: run.id,
+                  summary: run.summary,
+                  slotHolderRunId,
+                }) ? (
+                  <ForceReleaseV22SlotButton
+                    runId={run.id}
+                    accountId={run.accountId}
+                  />
+                ) : null}
+              </div>
             </div>
           </div>
         )}

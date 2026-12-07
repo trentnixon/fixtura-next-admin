@@ -182,6 +182,17 @@ export type AccountAssetRunRecoverResultScrapeResponse = {
   data: AccountAssetRunRecoverResultScrapeBody;
 };
 
+/** POST /account-asset-runs/:id/force-release-v22-slot */
+export type AccountAssetRunForceReleaseV22SlotBody = {
+  status: "released";
+  runId: number;
+  reason: string;
+};
+
+export type AccountAssetRunForceReleaseV22SlotResponse = {
+  data: AccountAssetRunForceReleaseV22SlotBody;
+};
+
 /** GET /account-asset-runs/render-activity query params */
 export type AccountAssetRunRenderActivityParams = {
   from?: string;

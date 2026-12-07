@@ -3,6 +3,7 @@ import type { AccountAssetRunItem } from "@/types/accountAssetRun";
 import {
   buildAssetRunDisplaySteps,
   buildGlobalV22SlotVisibility,
+  canForceReleaseGlobalV22Slot,
   canRecoverGlobalV22ResultScrape,
   formatGlobalV22GuardReason,
   getGlobalV22GuardBlockedWithoutResultItem,
@@ -201,6 +202,25 @@ describe("canRecoverGlobalV22ResultScrape", () => {
         runId: 700,
         summary: null,
         slotHolderRunId: null,
+      }),
+    ).toBe(false);
+  });
+});
+
+describe("canForceReleaseGlobalV22Slot", () => {
+  it("allows force-release only on the slot holder", () => {
+    expect(
+      canForceReleaseGlobalV22Slot({
+        runId: 599,
+        summary: null,
+        slotHolderRunId: 599,
+      }),
+    ).toBe(true);
+    expect(
+      canForceReleaseGlobalV22Slot({
+        runId: 700,
+        summary: guardSummary,
+        slotHolderRunId: 599,
       }),
     ).toBe(false);
   });

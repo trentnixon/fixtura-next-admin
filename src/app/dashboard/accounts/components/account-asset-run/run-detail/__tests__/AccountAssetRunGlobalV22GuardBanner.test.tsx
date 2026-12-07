@@ -30,5 +30,8 @@ describe("AccountAssetRunGlobalV22GuardBanner", () => {
     expect(
       screen.queryByRole("button", { name: /try recover/i }),
     ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /force-release/i }),
+    ).not.toBeInTheDocument();
   });
 });
