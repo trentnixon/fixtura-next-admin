@@ -1,6 +1,4 @@
-import {
-  OneColumn
-} from "./chunk-FX2LHCMC.mjs";
+import { OneColumn } from "./chunk-FX2LHCMC.mjs";
 import {
   AnimatedImage,
   AnimatedText,
@@ -12,7 +10,7 @@ import {
   calculateMainHeaderExitFrame,
   useAnimationContext,
   useThemeContext,
-  useVideoDataContext
+  useVideoDataContext,
 } from "./chunk-XZD6VZGQ.mjs";
 import {
   OUTRO_PAGE_DURATION_FRAMES,
@@ -20,7 +18,7 @@ import {
   OUTRO_PAGE_LOGO_STAGGER_FRAMES,
   OUTRO_SPONSOR_PAGE_SIZE,
   buildOutroSponsorSequence,
-  chunkSponsors
+  chunkSponsors,
 } from "./chunk-YK56TEJF.mjs";
 
 // src/templates/variants/cnsw/theme.ts
@@ -28,187 +26,194 @@ var cnswTheme = {
   ...baseTheme,
   fonts: {
     title: {
-      family: "Impact"
+      family: "Impact",
     },
     subtitle: {
-      family: "Heebo"
+      family: "Heebo",
     },
     copy: {
-      family: "Heebo"
-    }
+      family: "Heebo",
+    },
   },
   componentStyles: {
     title: {
-      className: "text-[12em] font-normal tracking-wider leading-none text-center m-0 px-0"
+      className:
+        "text-[12em] font-normal tracking-wider leading-none text-center m-0 px-0",
     },
     subtitle: {
-      className: "text-4xl font-light  leading-normal text-center m-0 px-4 text-white"
+      className:
+        "text-4xl font-light  leading-normal text-center m-0 px-4 text-white",
     },
     bodyText: {
-      className: "text-2xl font-normal tracking-normal leading-normal"
+      className: "text-2xl font-normal tracking-normal leading-normal",
     },
     playerName: {
-      className: "text-3xl font-black tracking-tight leading-normal"
+      className: "text-3xl font-black tracking-tight leading-normal",
     },
     score: {
-      className: "text-6xl font-black tracking-tight leading-normal"
+      className: "text-6xl font-black tracking-tight leading-normal",
     },
     teamName: {
-      className: "text-4xl font-black tracking-tight leading-normal"
+      className: "text-4xl font-black tracking-tight leading-normal",
     },
     label: {
-      className: "text-xl font-medium tracking-wide leading-normal"
+      className: "text-xl font-medium tracking-wide leading-normal",
     },
     ladderGradeLabel: {
-      className: "text-2xl font-medium tracking-normal leading-normal"
+      className: "text-2xl font-medium tracking-normal leading-normal",
     },
     ladderTeamName: {
-      className: "text-3xl font-normal tracking-normal leading-normal"
+      className: "text-3xl font-normal tracking-normal leading-normal",
     },
     ladderTeamPoints: {
-      className: "text-3xl font-bold tracking-normal leading-normal"
+      className: "text-3xl font-bold tracking-normal leading-normal",
     },
     Top5PlayerName: {
-      className: "text-4xl font-black tracking-normal leading-normal"
+      className: "text-4xl font-black tracking-normal leading-normal",
     },
     Top5PlayerTeam: {
-      className: "text-2xl font-semibold opacity-80 tracking-wider leading-tight"
+      className:
+        "text-2xl font-semibold opacity-80 tracking-wider leading-tight",
     },
     Top5PlayerScore: {
-      className: "text-4xl font-bold  tracking-normal leading-tight mr-2"
+      className: "text-4xl font-bold  tracking-normal leading-tight mr-2",
     },
     Top5PlayerScoreSuffix: {
-      className: "text-2xl font-normal  tracking-wide leading-loose"
+      className: "text-2xl font-normal  tracking-wide leading-loose",
     },
     ResultScore: {
-      className: "text-5xl font-bold tracking-normal leading-none"
+      className: "text-5xl font-bold tracking-normal leading-none",
     },
     ResultScoreFirstInnings: {
-      className: "text-[2.1rem] font-bold tracking-normal leading-none"
+      className: "text-[2.1rem] font-bold tracking-normal leading-none",
     },
     ResultScoreYetToBat: {
-      className: "text-3xl font-bold  tracking-wider py-6"
+      className: "text-3xl font-bold  tracking-wider py-6",
     },
     ResultTeamName: {
-      className: "text-2xl font-semibold  tracking-wider leading-normal"
+      className: "text-2xl font-semibold  tracking-wider leading-normal",
     },
     ResultPlayerName: {
-      className: "text-2xl font-semibold  tracking-normal leading-normal"
+      className: "text-2xl font-semibold  tracking-normal leading-normal",
     },
     ResultPlayerScore: {
-      className: "text-2xl font-semibold  tracking-normal leading-normal"
+      className: "text-2xl font-semibold  tracking-normal leading-normal",
     },
     ResultSyntax: {
-      className: "text-2xl font-semibold  tracking-wider leading-normal py-4 ml-4"
+      className:
+        "text-2xl font-semibold  tracking-wider leading-normal py-4 ml-4",
     },
     ResultFixtureResult: {
-      className: "text-4xl font-normal text-center tracking-wider leading-normal italic"
+      className:
+        "text-4xl font-normal text-center tracking-wider leading-normal italic",
     },
     ResultStatementShort: {
-      className: "text-3xl font-semibold  tracking-wider leading-snug py-2 px-16"
+      className:
+        "text-3xl font-semibold  tracking-wider leading-snug py-2 px-16",
     },
     ResultStatementText: {
-      className: "text-3xl font-semibold  tracking-wider leading-snug "
+      className: "text-3xl font-semibold  tracking-wider leading-snug ",
     },
     ResultMetaData: {
-      className: "text-2xl font-semibold  tracking-wider leading-normal"
+      className: "text-2xl font-semibold  tracking-wider leading-normal",
     },
     ResultVS: {
-      className: "text-2xl font-semibold  tracking-wider leading-normal"
+      className: "text-2xl font-semibold  tracking-wider leading-normal",
     },
     RosterPlayerName: {
-      className: "text-3xl font-bold  tracking-wider leading-normal"
+      className: "text-3xl font-bold  tracking-wider leading-normal",
     },
     metadataSmall: {
-      className: "text-2xl font-normal  tracking-wider leading-normal"
+      className: "text-2xl font-normal  tracking-wider leading-normal",
     },
     metadataMedium: {
-      className: "text-3xl font-semibold  tracking-wider leading-normal"
+      className: "text-3xl font-semibold  tracking-wider leading-normal",
     },
     metadataLarge: {
-      className: "text-6xl font-bold  tracking-widest leading-normal"
+      className: "text-6xl font-bold  tracking-widest leading-normal",
     },
     titleSmall: {
-      className: "text-4xl font-semibold tracking-normal leading-normal"
+      className: "text-4xl font-semibold tracking-normal leading-normal",
     },
     TeamOfTheWeekPlayerName: {
-      className: "text-3xl font-black tracking-normal leading-none"
+      className: "text-3xl font-black tracking-normal leading-none",
     },
     TeamOfTheWeekTeam: {
-      className: "text-2xl font-semibold opacity-80 tracking-wider leading-none"
+      className:
+        "text-2xl font-semibold opacity-80 tracking-wider leading-none",
     },
     TeamOfTheWeekType: {
-      className: "text-xl font-normal tracking-wider leading-none"
+      className: "text-xl font-normal tracking-wider leading-none",
     },
     TeamOfTheWeekStat: {
-      className: "text-4xl font-bold tracking-normal leading-none mr-2"
-    }
+      className: "text-4xl font-bold tracking-normal leading-none mr-2",
+    },
   },
   layout: {
     heights: {
       asset: 910,
       header: 300,
-      footer: 150
+      footer: 150,
     },
     spacing: {
       section: "space-y-8",
-      item: "space-y-4"
+      item: "space-y-4",
     },
     padding: {
       container: "p-8",
       section: "py-6",
-      item: "py-2"
+      item: "py-2",
     },
     borderRadius: {
-      container: "rounded-none"
-    }
+      container: "rounded-none",
+    },
   },
   mode: {
     light: {
       container: {
         background: "#fff",
         backgroundAlt: "#f0f0f0",
-        backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+        backgroundTransparent: "rgba(255, 255, 255, 0.5)",
       },
       text: {
         title: "#000",
-        copy: "#000"
-      }
+        copy: "#000",
+      },
     },
     lightAlt: {
       container: {
         background: "#fff",
         backgroundAlt: "#f0f0f0",
-        backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+        backgroundTransparent: "rgba(255, 255, 255, 0.5)",
       },
       text: {
         title: "#fff",
-        copy: "#000"
-      }
+        copy: "#000",
+      },
     },
     dark: {
       container: {
         background: "#000",
         backgroundAlt: "#1a1a1a",
-        backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+        backgroundTransparent: "rgba(0, 0, 0, 0.5)",
       },
       text: {
         title: "#fff",
-        copy: "#fff"
-      }
+        copy: "#fff",
+      },
     },
     darkAlt: {
       container: {
         background: "#000",
         backgroundAlt: "#1a1a1a",
-        backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+        backgroundTransparent: "rgba(0, 0, 0, 0.5)",
       },
       text: {
         title: "#000",
-        copy: "#fff"
-      }
-    }
-  }
+        copy: "#fff",
+      },
+    },
+  },
 };
 
 // src/templates/variants/cnsw/components/CNSWIntro.tsx
@@ -219,226 +224,228 @@ var compositionConfig = {
   CricketLadder: {
     topLine: {
       value: "LEAGUE",
-      spacing: "0.25em"
+      spacing: "0.25em",
     },
     bottomLine: {
       value: "TABLES",
-      spacing: "0.66em"
+      spacing: "0.66em",
     },
     header: {
       topLine: {
         value: "LADDER",
         spacing: "0.2em",
-        headerFontSize: "7em"
+        headerFontSize: "7em",
       },
       bottomLine: {
         value: "",
         spacing: "0.3em",
-        headerFontSize: "0em"
-      }
-    }
+        headerFontSize: "0em",
+      },
+    },
   },
   CricketResults: {
     topLine: {
       value: "Weekend",
-      spacing: "0.069em"
+      spacing: "0.069em",
     },
     bottomLine: {
       value: "RESULTS",
-      spacing: "0.46em"
+      spacing: "0.46em",
     },
     header: {
       topLine: {
         value: "Weekend",
         spacing: "0.2em",
-        headerFontSize: "6em"
+        headerFontSize: "6em",
       },
       bottomLine: {
         value: "RESULTS",
         spacing: "0.38em",
-        headerFontSize: "5.2em"
-      }
-    }
+        headerFontSize: "5.2em",
+      },
+    },
   },
   CricketUpcoming: {
     topLine: {
       value: "FIXTURES",
-      spacing: "0.065em"
+      spacing: "0.065em",
     },
     bottomLine: {
       value: "SCHEDULE",
-      spacing: "0.3em"
+      spacing: "0.3em",
     },
     header: {
       topLine: {
         value: "FIXTURES",
         spacing: "0.2em",
-        headerFontSize: "7em"
+        headerFontSize: "7em",
       },
       bottomLine: {
         value: "",
         spacing: "0.15em",
-        headerFontSize: "0em"
-      }
-    }
+        headerFontSize: "0em",
+      },
+    },
   },
   CricketTop5Bowling: {
     topLine: {
       value: "Leading",
-      spacing: "0.155em"
+      spacing: "0.155em",
     },
     bottomLine: {
       value: "Wicket-takers",
-      spacing: "0.055em"
+      spacing: "0.055em",
     },
     header: {
       topLine: {
         value: "Leading",
         spacing: "0.1em",
-        headerFontSize: "10em"
+        headerFontSize: "10em",
       },
       bottomLine: {
         value: "Wicket-takers",
         spacing: "0.27em",
-        headerFontSize: "4em"
-      }
-    }
+        headerFontSize: "4em",
+      },
+    },
   },
   CricketTop5Batting: {
     topLine: {
       value: "Leading",
-      spacing: "0.155em"
+      spacing: "0.155em",
     },
     bottomLine: {
       value: "Run-Scorers",
-      spacing: "0.07em"
+      spacing: "0.07em",
     },
     header: {
       topLine: {
         value: "Leading",
         spacing: "0.1em",
-        headerFontSize: "10em"
+        headerFontSize: "10em",
       },
       bottomLine: {
         value: "Run-Scorers",
         spacing: "0.38em",
-        headerFontSize: "4em"
-      }
-    }
+        headerFontSize: "4em",
+      },
+    },
   },
   CricketBattingPerformances: {
     topLine: {
       value: "Batting",
-      spacing: "0.155em"
+      spacing: "0.155em",
     },
     bottomLine: {
       value: "Performances",
-      spacing: "0.07em"
+      spacing: "0.07em",
     },
     header: {
       topLine: {
         value: "Batting",
         spacing: "0.1em",
-        headerFontSize: "10em"
+        headerFontSize: "10em",
       },
       bottomLine: {
         value: "Performances",
         spacing: "0.38em",
-        headerFontSize: "4em"
-      }
-    }
+        headerFontSize: "4em",
+      },
+    },
   },
   CricketBowlingPerformances: {
     topLine: {
       value: "Bowling",
-      spacing: "0.155em"
+      spacing: "0.155em",
     },
     bottomLine: {
       value: "Performances",
-      spacing: "0.055em"
+      spacing: "0.055em",
     },
     header: {
       topLine: {
         value: "Bowling",
         spacing: "0.1em",
-        headerFontSize: "10em"
+        headerFontSize: "10em",
       },
       bottomLine: {
         value: "Performances",
         spacing: "0.27em",
-        headerFontSize: "4em"
-      }
-    }
+        headerFontSize: "4em",
+      },
+    },
   },
   CricketRoster: {
     topLine: {
       value: "Team",
-      spacing: "0.67em"
+      spacing: "0.67em",
     },
     bottomLine: {
       value: "Roster",
-      spacing: "0.62em"
+      spacing: "0.62em",
     },
     header: {
       topLine: {
         value: "Team",
         spacing: "0.3em",
-        headerFontSize: "6em"
+        headerFontSize: "6em",
       },
       bottomLine: {
         value: "Roster",
         spacing: "0.15em",
-        headerFontSize: "5em"
-      }
-    }
+        headerFontSize: "5em",
+      },
+    },
   },
   CricketResultSingle: {
     topLine: {
       value: "Weekend",
-      spacing: "0.05em"
+      spacing: "0.05em",
     },
     bottomLine: {
       value: "Result",
-      spacing: "0.62em"
+      spacing: "0.62em",
     },
     header: {
       topLine: {
         value: "Weekend",
         spacing: "0.2em",
-        headerFontSize: "6em"
+        headerFontSize: "6em",
       },
       bottomLine: {
         value: "Result",
         spacing: "0.4em",
-        headerFontSize: "6em"
-      }
-    }
+        headerFontSize: "6em",
+      },
+    },
   },
   CricketTeamOfTheWeek: {
     topLine: {
       value: "Team",
-      spacing: "0.67em"
+      spacing: "0.67em",
     },
     bottomLine: {
       value: "OF THE WEEK",
-      spacing: "0.8em"
+      spacing: "0.8em",
     },
     header: {
       topLine: {
         value: "Team",
         spacing: "0.3em",
-        headerFontSize: "6em"
+        headerFontSize: "6em",
       },
       bottomLine: {
         value: "OF THE WEEK",
         spacing: "0.38em",
-        headerFontSize: "5em"
-      }
-    }
-  }
+        headerFontSize: "5em",
+      },
+    },
+  },
 };
 var getCompositionConfig = (compositionId) => {
-  return compositionConfig[compositionId] || compositionConfig["CricketResultSingle"];
+  return (
+    compositionConfig[compositionId] || compositionConfig["CricketResultSingle"]
+  );
 };
 var getHeaderConfig = (compositionId) => {
   const config = getCompositionConfig(compositionId);
@@ -448,18 +455,18 @@ var getHeaderConfig = (compositionId) => {
   return {
     topLine: {
       ...config.topLine,
-      headerFontSize: "7em"
+      headerFontSize: "7em",
     },
     bottomLine: {
       ...config.bottomLine,
-      headerFontSize: "7em"
-    }
+      headerFontSize: "7em",
+    },
   };
 };
 var VIDEO_DIMENSIONS = {
   WIDTH: 1080,
   // px
-  HEIGHT: 1350
+  HEIGHT: 1350,
   // px
 };
 var hardcodedTextSpacing = {
@@ -480,13 +487,21 @@ var hardcodedTextSpacing = {
   Roster: { intro: "0.66em", header: "0.15em" },
   Result: { intro: "0.62em", header: "0.4em" },
   Performances: { intro: "0.015em", header: "0.25em" },
-  "OF THE WEEK": { intro: "0.095em", header: "0.28em" }
+  "OF THE WEEK": { intro: "0.095em", header: "0.28em" },
 };
 var getHardcodedSpacing = (text, context) => {
   var _a;
-  return ((_a = hardcodedTextSpacing[text]) == null ? void 0 : _a[context]) || "0.2em";
+  return (
+    ((_a = hardcodedTextSpacing[text]) == null ? void 0 : _a[context]) ||
+    "0.2em"
+  );
 };
-var calculateFitToWidthSpacing = (text, fontSize, containerWidth, avgCharWidth = 0.5) => {
+var calculateFitToWidthSpacing = (
+  text,
+  fontSize,
+  containerWidth,
+  avgCharWidth = 0.5,
+) => {
   if (!text || text.length === 0) return "0em";
   const estimatedTextWidth = text.length * fontSize * avgCharWidth;
   const availableSpace = containerWidth - estimatedTextWidth;
@@ -497,17 +512,26 @@ var calculateFitToWidthSpacing = (text, fontSize, containerWidth, avgCharWidth =
   const clampedSpacing = Math.max(-0.1, Math.min(1, letterSpacingEm));
   return `${clampedSpacing.toFixed(3)}em`;
 };
-var getLeagueTitleConfig = (leagueTitle, containerWidth, fontSize, avgCharWidth) => {
-  const title = (leagueTitle == null ? void 0 : leagueTitle.toUpperCase()) || "";
-  const spacing = containerWidth && fontSize ? calculateFitToWidthSpacing(
-    title,
-    fontSize,
-    containerWidth,
-    avgCharWidth
-  ) : "0.22em";
+var getLeagueTitleConfig = (
+  leagueTitle,
+  containerWidth,
+  fontSize,
+  avgCharWidth,
+) => {
+  const title =
+    (leagueTitle == null ? void 0 : leagueTitle.toUpperCase()) || "";
+  const spacing =
+    containerWidth && fontSize
+      ? calculateFitToWidthSpacing(
+          title,
+          fontSize,
+          containerWidth,
+          avgCharWidth,
+        )
+      : "0.22em";
   return {
     value: title,
-    spacing
+    spacing,
   };
 };
 
@@ -526,115 +550,132 @@ var CNSWIntro = () => {
   const bottomLine = currentConfig.bottomLine.value;
   const snugLetterSpacingTopLine = getHardcodedSpacing(topLine, "intro");
   const snugLetterSpacingBottomLine = getHardcodedSpacing(bottomLine, "intro");
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(AbsoluteFill, { children: /* @__PURE__ */ jsx(
-      Img,
-      {
-        src: "https://fixtura.s3.ap-southeast-2.amazonaws.com/Cricket_Ground_Outline_3ec66a78e3.png",
-        className: "cricket-ground-outline",
-        style: {
-          width: "1080px",
-          height: "1080px",
-          objectFit: "cover",
-          position: "absolute",
-          top: "-250px",
-          left: "430px",
-          zIndex: 0,
-          opacity: 0.3
-        }
-      }
-    ) }),
-    /* @__PURE__ */ jsxs("div", { className: "flex flex-col items-center justify-center h-full w-full px-8 py-8", children: [
-      /* @__PURE__ */ jsxs(
-        "div",
-        {
-          className: " flex flex-col items-center justify-center",
+  return /* @__PURE__ */ jsxs(Fragment, {
+    children: [
+      /* @__PURE__ */ jsx(AbsoluteFill, {
+        children: /* @__PURE__ */ jsx(Img, {
+          src: "https://fixtura.s3.ap-southeast-2.amazonaws.com/Cricket_Ground_Outline_3ec66a78e3.png",
+          className: "cricket-ground-outline",
           style: {
-            height: "1200px",
-            width: "100%"
+            width: "1080px",
+            height: "1080px",
+            objectFit: "cover",
+            position: "absolute",
+            top: "-250px",
+            left: "430px",
+            zIndex: 0,
+            opacity: 0.3,
           },
-          children: [
-            /* @__PURE__ */ jsx("div", { className: "overflow-hidden mt-[-2.5em] w-[90%] mb-8 flex justify-center", children: /* @__PURE__ */ jsx(
-              AnimatedText,
-              {
-                type: "subtitle",
-                variant: "onContainerCopyNoBg",
-                letterAnimation: "none",
-                animation: TextAnimations.clubName,
-                exitAnimation: TextAnimations.introOut,
-                exitFrame: TextAnimations.introExitFrame,
-                fontFamily: (_a = fontClasses.subtitle) == null ? void 0 : _a.family,
-                style: {
-                  whiteSpace: "nowrap",
-                  width: "100%",
-                  letterSpacing: "0.06em",
-                  textAlign: "center"
-                },
-                children: byLineValue.toUpperCase()
-              }
-            ) }),
-            /* @__PURE__ */ jsxs("div", { className: "overflow-hidden mt-[-1.5em] flex flex-col items-center justify-center w-full", children: [
-              /* @__PURE__ */ jsx("div", { className: "w-[80%]", children: /* @__PURE__ */ jsx(
-                AnimatedText,
-                {
-                  textAlign: "center",
-                  type: "title",
+        }),
+      }),
+      /* @__PURE__ */ jsxs("div", {
+        className:
+          "flex flex-col items-center justify-center h-full w-full px-8 py-8",
+        children: [
+          /* @__PURE__ */ jsxs("div", {
+            className: " flex flex-col items-center justify-center",
+            style: {
+              height: "1200px",
+              width: "100%",
+            },
+            children: [
+              /* @__PURE__ */ jsx("div", {
+                className:
+                  "overflow-hidden mt-[-2.5em] w-[90%] mb-8 flex justify-center",
+                children: /* @__PURE__ */ jsx(AnimatedText, {
+                  type: "subtitle",
                   variant: "onContainerCopyNoBg",
-                  letterAnimation: "word",
-                  animation: TextAnimations.mainTitle,
+                  letterAnimation: "none",
+                  animation: TextAnimations.clubName,
                   exitAnimation: TextAnimations.introOut,
                   exitFrame: TextAnimations.introExitFrame,
-                  fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+                  fontFamily:
+                    (_a = fontClasses.subtitle) == null ? void 0 : _a.family,
                   style: {
-                    //color: selectedPalette.container.secondary,
-                    textTransform: "uppercase",
-                    fontSize: "12em",
                     whiteSpace: "nowrap",
                     width: "100%",
-                    letterSpacing: snugLetterSpacingTopLine,
-                    textAlign: "left"
+                    letterSpacing: "0.06em",
+                    textAlign: "center",
                   },
-                  children: topLine
-                }
-              ) }),
-              /* @__PURE__ */ jsx("div", { className: "w-[80%]", children: /* @__PURE__ */ jsx(
-                AnimatedText,
-                {
-                  textAlign: "center",
-                  type: "title",
-                  variant: "onContainerCopyNoBg",
-                  letterAnimation: "word",
-                  animation: TextAnimations.mainTitle,
-                  exitAnimation: TextAnimations.introOut,
-                  exitFrame: TextAnimations.introExitFrame,
-                  fontFamily: (_c = fontClasses.title) == null ? void 0 : _c.family,
-                  style: {
-                    textTransform: "uppercase",
-                    fontSize: "8em",
-                    whiteSpace: "nowrap",
-                    width: "100%",
-                    letterSpacing: snugLetterSpacingBottomLine,
-                    textAlign: "left"
-                  },
-                  children: bottomLine
-                }
-              ) })
-            ] })
-          ]
-        }
-      ),
-      ((_d = sponsors == null ? void 0 : sponsors.primary) == null ? void 0 : _d.length) ? /* @__PURE__ */ jsx("div", { className: "w-[80%] mt-8", children: /* @__PURE__ */ jsx(
-        IntroPrimarySponsors,
-        {
-          className: "w-full flex flex-row flex-wrap justify-start items-start gap-4",
-          itemClassName: "flex-shrink-0 max-h-[150px] max-w-[150px]",
-          introIn: LogoAnimations.introIn,
-          introOut: LogoAnimations.introOut,
-          introExitFrame: LogoAnimations.introExitFrame
-        }
-      ) }) : null
-    ] })
-  ] });
+                  children: byLineValue.toUpperCase(),
+                }),
+              }),
+              /* @__PURE__ */ jsxs("div", {
+                className:
+                  "overflow-hidden mt-[-1.5em] flex flex-col items-center justify-center w-full",
+                children: [
+                  /* @__PURE__ */ jsx("div", {
+                    className: "w-[80%]",
+                    children: /* @__PURE__ */ jsx(AnimatedText, {
+                      textAlign: "center",
+                      type: "title",
+                      variant: "onContainerCopyNoBg",
+                      letterAnimation: "word",
+                      animation: TextAnimations.mainTitle,
+                      exitAnimation: TextAnimations.introOut,
+                      exitFrame: TextAnimations.introExitFrame,
+                      fontFamily:
+                        (_b = fontClasses.title) == null ? void 0 : _b.family,
+                      style: {
+                        //color: selectedPalette.container.secondary,
+                        textTransform: "uppercase",
+                        fontSize: "12em",
+                        whiteSpace: "nowrap",
+                        width: "100%",
+                        letterSpacing: snugLetterSpacingTopLine,
+                        textAlign: "left",
+                      },
+                      children: topLine,
+                    }),
+                  }),
+                  /* @__PURE__ */ jsx("div", {
+                    className: "w-[80%]",
+                    children: /* @__PURE__ */ jsx(AnimatedText, {
+                      textAlign: "center",
+                      type: "title",
+                      variant: "onContainerCopyNoBg",
+                      letterAnimation: "word",
+                      animation: TextAnimations.mainTitle,
+                      exitAnimation: TextAnimations.introOut,
+                      exitFrame: TextAnimations.introExitFrame,
+                      fontFamily:
+                        (_c = fontClasses.title) == null ? void 0 : _c.family,
+                      style: {
+                        textTransform: "uppercase",
+                        fontSize: "8em",
+                        whiteSpace: "nowrap",
+                        width: "100%",
+                        letterSpacing: snugLetterSpacingBottomLine,
+                        textAlign: "left",
+                      },
+                      children: bottomLine,
+                    }),
+                  }),
+                ],
+              }),
+            ],
+          }),
+          (
+            (_d = sponsors == null ? void 0 : sponsors.primary) == null
+              ? void 0
+              : _d.length
+          )
+            ? /* @__PURE__ */ jsx("div", {
+                className: "w-[80%] mt-8",
+                children: /* @__PURE__ */ jsx(IntroPrimarySponsors, {
+                  className:
+                    "w-full flex flex-row flex-wrap justify-start items-start gap-4",
+                  itemClassName: "flex-shrink-0 max-h-[150px] max-w-[150px]",
+                  introIn: LogoAnimations.introIn,
+                  introOut: LogoAnimations.introOut,
+                  introExitFrame: LogoAnimations.introExitFrame,
+                }),
+              })
+            : null,
+        ],
+      }),
+    ],
+  });
 };
 
 // src/templates/variants/cnsw/components/CNSWOutro.tsx
@@ -652,11 +693,10 @@ var GRID_SETTINGS = {
   chunkSize: OUTRO_SPONSOR_PAGE_SIZE,
   sequenceDurationInFrames: OUTRO_PAGE_DURATION_FRAMES,
   logoExitFrame: OUTRO_PAGE_LOGO_EXIT_FRAME,
-  logoDelayIncrement: OUTRO_PAGE_LOGO_STAGGER_FRAMES
+  logoDelayIncrement: OUTRO_PAGE_LOGO_STAGGER_FRAMES,
 };
-var SponsorGrid = ({ sponsors, LogoAnimations }) => /* @__PURE__ */ jsx2(
-  "div",
-  {
+var SponsorGrid = ({ sponsors, LogoAnimations }) =>
+  /* @__PURE__ */ jsx2("div", {
     className: "grid justify-center items-center w-full h-full",
     style: {
       gridTemplateColumns: `repeat(${GRID_SETTINGS.columns}, minmax(0, 1fr))`,
@@ -664,43 +704,42 @@ var SponsorGrid = ({ sponsors, LogoAnimations }) => /* @__PURE__ */ jsx2(
       gap: GRID_SETTINGS.gap,
       maxWidth: GRID_SETTINGS.containerMaxWidth,
       maxHeight: GRID_SETTINGS.containerMaxHeight,
-      gridAutoRows: "1fr"
+      gridAutoRows: "1fr",
     },
-    children: sponsors.filter((sponsor) => sponsor.logo && sponsor.logo.url).map((sponsor, idx) => {
-      var _a;
-      return /* @__PURE__ */ jsx2(
-        "div",
-        {
-          className: "flex items-center justify-center w-full h-full",
-          style: {
-            aspectRatio: GRID_SETTINGS.cellAspectRatio,
-            maxWidth: GRID_SETTINGS.cellMaxSize,
-            maxHeight: GRID_SETTINGS.cellMaxSize,
-            padding: GRID_SETTINGS.cellPadding
-          },
-          children: /* @__PURE__ */ jsx2(
-            AnimatedImage,
-            {
+    children: sponsors
+      .filter((sponsor) => sponsor.logo && sponsor.logo.url)
+      .map((sponsor, idx) => {
+        var _a;
+        return /* @__PURE__ */ jsx2(
+          "div",
+          {
+            className: "flex items-center justify-center w-full h-full",
+            style: {
+              aspectRatio: GRID_SETTINGS.cellAspectRatio,
+              maxWidth: GRID_SETTINGS.cellMaxSize,
+              maxHeight: GRID_SETTINGS.cellMaxSize,
+              padding: GRID_SETTINGS.cellPadding,
+            },
+            children: /* @__PURE__ */ jsx2(AnimatedImage, {
               src: sponsor.logo.url,
               alt: sponsor.name || "",
               width: "100%",
               height: "100%",
               fit: "contain",
               animation: LogoAnimations.introIn,
-              exitAnimation: (_a = LogoAnimations.exitAnimation) != null ? _a : LogoAnimations.introOut,
+              exitAnimation:
+                (_a = LogoAnimations.exitAnimation) != null
+                  ? _a
+                  : LogoAnimations.introOut,
               animationDelay: idx * GRID_SETTINGS.logoDelayIncrement,
-              exitFrame: GRID_SETTINGS.logoExitFrame
-            }
-          )
-        },
-        `${sponsor.id}_${idx}`
-      );
-    })
-  }
-);
-var CNSWOutro = ({
-  doesAccountHaveSponsors
-}) => {
+              exitFrame: GRID_SETTINGS.logoExitFrame,
+            }),
+          },
+          `${sponsor.id}_${idx}`,
+        );
+      }),
+  });
+var CNSWOutro = ({ doesAccountHaveSponsors }) => {
   var _a, _b;
   const { sponsors } = useVideoDataContext();
   const { animations } = useAnimationContext();
@@ -709,22 +748,27 @@ var CNSWOutro = ({
     return null;
   }
   const sponsorsArray = buildOutroSponsorSequence({
-    primary: (_a = sponsors == null ? void 0 : sponsors.primary) != null ? _a : [],
-    general: (_b = sponsors == null ? void 0 : sponsors.general) != null ? _b : []
+    primary:
+      (_a = sponsors == null ? void 0 : sponsors.primary) != null ? _a : [],
+    general:
+      (_b = sponsors == null ? void 0 : sponsors.general) != null ? _b : [],
   });
   const groups = chunkSponsors(sponsorsArray, GRID_SETTINGS.chunkSize);
   const sequences = groups.map((group) => ({
-    content: /* @__PURE__ */ jsx2(AbsoluteFill2, { className: "flex flex-col justify-center items-center", children: /* @__PURE__ */ jsx2(SponsorGrid, { sponsors: group, LogoAnimations }) }),
-    durationInFrames: GRID_SETTINGS.sequenceDurationInFrames
+    content: /* @__PURE__ */ jsx2(AbsoluteFill2, {
+      className: "flex flex-col justify-center items-center",
+      children: /* @__PURE__ */ jsx2(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
+    }),
+    durationInFrames: GRID_SETTINGS.sequenceDurationInFrames,
   }));
-  return /* @__PURE__ */ jsx2(
-    TransitionSeriesWrapper,
-    {
-      sequences,
-      transitionType: "none",
-      timing: { type: "linear", durationInFrames: 1 }
-    }
-  );
+  return /* @__PURE__ */ jsx2(TransitionSeriesWrapper, {
+    sequences,
+    transitionType: "none",
+    timing: { type: "linear", durationInFrames: 1 },
+  });
 };
 
 // src/templates/variants/cnsw/components/CNSWBackground.tsx
@@ -755,7 +799,7 @@ var CNSWMainHeader = () => {
     competitionName,
     containerWidth,
     leagueTitleFontSize,
-    avgCharWidth
+    avgCharWidth,
   );
   const leagueTitleSpacing = leagueTitleConfig.spacing;
   const topLineSpacing = getHardcodedSpacing(topLineValue, "header");
@@ -764,48 +808,48 @@ var CNSWMainHeader = () => {
     value: leagueTitleConfig.value,
     fontSize: "1.5em",
     color: "#ffffff",
-    spacing: leagueTitleSpacing
+    spacing: leagueTitleSpacing,
   };
   const topLine = {
     value: topLineValue,
     fontSize: headerConfig.topLine.headerFontSize || "7em",
     color: selectedPalette.container.secondary,
-    spacing: topLineSpacing
+    spacing: topLineSpacing,
   };
   const bottomLine = {
     value: bottomLineValue,
     fontSize: headerConfig.bottomLine.headerFontSize || "7em",
     color: "#ffffff",
-    spacing: bottomLineSpacing
+    spacing: bottomLineSpacing,
   };
   const exitFrame = calculateMainHeaderExitFrame(timings);
-  return /* @__PURE__ */ jsxs2(
-    "div",
-    {
-      className: "w-full flex flex-col items-center justify-center relative",
-      style: { height: `${heights.header}px` },
-      children: [
-        /* @__PURE__ */ jsx4(AbsoluteFill3, { children: /* @__PURE__ */ jsx4(
-          Img2,
-          {
-            src: "https://fixtura.s3.ap-southeast-2.amazonaws.com/Cricket_Ground_Outline_3ec66a78e3.png",
-            className: "cricket-ground-outline",
-            style: {
-              width: "1080px",
-              height: "1080px",
-              objectFit: "cover",
-              position: "absolute",
-              top: "-250px",
-              left: "430px",
-              zIndex: 0,
-              opacity: 0.3
-            }
-          }
-        ) }),
-        /* @__PURE__ */ jsxs2("div", { className: "flex flex-col items-center justify-end w-full h-full relative z-10", children: [
-          /* @__PURE__ */ jsx4("div", { className: "mb-0", children: /* @__PURE__ */ jsx4(
-            AnimatedText,
-            {
+  return /* @__PURE__ */ jsxs2("div", {
+    className: "w-full flex flex-col items-center justify-center relative",
+    style: { height: `${heights.header}px` },
+    children: [
+      /* @__PURE__ */ jsx4(AbsoluteFill3, {
+        children: /* @__PURE__ */ jsx4(Img2, {
+          src: "https://fixtura.s3.ap-southeast-2.amazonaws.com/Cricket_Ground_Outline_3ec66a78e3.png",
+          className: "cricket-ground-outline",
+          style: {
+            width: "1080px",
+            height: "1080px",
+            objectFit: "cover",
+            position: "absolute",
+            top: "-250px",
+            left: "430px",
+            zIndex: 0,
+            opacity: 0.3,
+          },
+        }),
+      }),
+      /* @__PURE__ */ jsxs2("div", {
+        className:
+          "flex flex-col items-center justify-end w-full h-full relative z-10",
+        children: [
+          /* @__PURE__ */ jsx4("div", {
+            className: "mb-0",
+            children: /* @__PURE__ */ jsx4(AnimatedText, {
               textAlign: "center",
               type: "subtitle",
               variant: "onContainerCopyNoBg",
@@ -813,69 +857,73 @@ var CNSWMainHeader = () => {
               animation: TextAnimations.title,
               exitAnimation: TextAnimations.copyOut,
               exitFrame,
-              fontFamily: (_a = fontClasses.subtitle) == null ? void 0 : _a.family,
+              fontFamily:
+                (_a = fontClasses.subtitle) == null ? void 0 : _a.family,
               style: {
                 textTransform: "uppercase",
                 fontSize: leagueTitle.fontSize,
                 whiteSpace: "nowrap",
                 letterSpacing: leagueTitle.spacing,
                 textAlign: "center",
-                fontWeight: "300"
+                fontWeight: "300",
               },
-              children: leagueTitle.value
-            }
-          ) }),
-          /* @__PURE__ */ jsxs2("div", { children: [
-            /* @__PURE__ */ jsx4("div", { className: "mb-2", children: /* @__PURE__ */ jsx4(
-              AnimatedText,
-              {
-                textAlign: "center",
-                type: "title",
-                variant: "onContainerCopyNoBg",
-                letterAnimation: "none",
-                animation: TextAnimations.title,
-                exitAnimation: TextAnimations.copyOut,
-                exitFrame,
-                fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
-                style: {
-                  color: selectedPalette.container.secondary,
-                  textTransform: "uppercase",
-                  fontSize: topLine.fontSize,
-                  whiteSpace: "nowrap",
-                  letterSpacing: topLine.spacing,
+              children: leagueTitle.value,
+            }),
+          }),
+          /* @__PURE__ */ jsxs2("div", {
+            children: [
+              /* @__PURE__ */ jsx4("div", {
+                className: "mb-2",
+                children: /* @__PURE__ */ jsx4(AnimatedText, {
                   textAlign: "center",
-                  fontWeight: "900"
-                },
-                children: topLine.value
-              }
-            ) }),
-            /* @__PURE__ */ jsx4("div", { children: /* @__PURE__ */ jsx4(
-              AnimatedText,
-              {
-                textAlign: "center",
-                type: "title",
-                variant: "onContainerCopyNoBg",
-                letterAnimation: "none",
-                animation: TextAnimations.title,
-                exitAnimation: TextAnimations.copyOut,
-                exitFrame,
-                fontFamily: (_c = fontClasses.title) == null ? void 0 : _c.family,
-                style: {
-                  textTransform: "uppercase",
-                  fontSize: bottomLine.fontSize,
-                  whiteSpace: "nowrap",
-                  letterSpacing: bottomLine.spacing,
+                  type: "title",
+                  variant: "onContainerCopyNoBg",
+                  letterAnimation: "none",
+                  animation: TextAnimations.title,
+                  exitAnimation: TextAnimations.copyOut,
+                  exitFrame,
+                  fontFamily:
+                    (_b = fontClasses.title) == null ? void 0 : _b.family,
+                  style: {
+                    color: selectedPalette.container.secondary,
+                    textTransform: "uppercase",
+                    fontSize: topLine.fontSize,
+                    whiteSpace: "nowrap",
+                    letterSpacing: topLine.spacing,
+                    textAlign: "center",
+                    fontWeight: "900",
+                  },
+                  children: topLine.value,
+                }),
+              }),
+              /* @__PURE__ */ jsx4("div", {
+                children: /* @__PURE__ */ jsx4(AnimatedText, {
                   textAlign: "center",
-                  fontWeight: "900"
-                },
-                children: bottomLine.value
-              }
-            ) })
-          ] })
-        ] })
-      ]
-    }
-  );
+                  type: "title",
+                  variant: "onContainerCopyNoBg",
+                  letterAnimation: "none",
+                  animation: TextAnimations.title,
+                  exitAnimation: TextAnimations.copyOut,
+                  exitFrame,
+                  fontFamily:
+                    (_c = fontClasses.title) == null ? void 0 : _c.family,
+                  style: {
+                    textTransform: "uppercase",
+                    fontSize: bottomLine.fontSize,
+                    whiteSpace: "nowrap",
+                    letterSpacing: bottomLine.spacing,
+                    textAlign: "center",
+                    fontWeight: "900",
+                  },
+                  children: bottomLine.value,
+                }),
+              }),
+            ],
+          }),
+        ],
+      }),
+    ],
+  });
 };
 
 // src/templates/variants/cnsw/components/CNSWMain.tsx
@@ -894,16 +942,16 @@ var templateAnimations = {
           duration: 15,
           delay: 5,
           easing: { type: "inOut", base: "ease" },
-          custom: { distance: 50 }
+          custom: { distance: 50 },
         },
         introOut: {
           type: "fadeOut",
           duration: 15,
           easing: { type: "inOut", base: "ease" },
-          custom: { distance: 2e3 }
+          custom: { distance: 2e3 },
         },
-        introExitFrame: 80
-      }
+        introExitFrame: 80,
+      },
     },
     main: {
       title: {
@@ -913,14 +961,14 @@ var templateAnimations = {
             duration: 15,
             delay: 5,
             easing: { type: "inOut", base: "ease" },
-            custom: { distance: 50 }
+            custom: { distance: 50 },
           },
           introOut: {
             type: "fadeOut",
             duration: 15,
-            easing: { type: "inOut", base: "ease" }
-          }
-        }
+            easing: { type: "inOut", base: "ease" },
+          },
+        },
       },
       item: {
         logo: {
@@ -929,15 +977,15 @@ var templateAnimations = {
             duration: 15,
             delay: 10,
             easing: { type: "inOut", base: "ease" },
-            custom: { distance: 50 }
+            custom: { distance: 50 },
           },
           itemOut: {
             type: "fadeOut",
             duration: 15,
-            easing: { type: "inOut", base: "ease" }
-          }
-        }
-      }
+            easing: { type: "inOut", base: "ease" },
+          },
+        },
+      },
     },
     sponsor: {
       logo: {
@@ -946,15 +994,15 @@ var templateAnimations = {
           duration: 15,
           delay: 5,
           easing: { type: "inOut", base: "ease" },
-          custom: { distance: 50 }
+          custom: { distance: 50 },
         },
         introOut: {
           type: "fadeOut",
           duration: 15,
-          easing: { type: "inOut", base: "ease" }
-        }
-      }
-    }
+          easing: { type: "inOut", base: "ease" },
+        },
+      },
+    },
   },
   text: {
     intro: {
@@ -963,22 +1011,22 @@ var templateAnimations = {
         duration: 15,
         easing: { type: "inOut", base: "ease" },
         delay: 5,
-        custom: { distance: 500 }
+        custom: { distance: 500 },
       },
       clubName: {
         type: "fadeIn",
         duration: 20,
         easing: { type: "inOut", base: "ease" },
         delay: 0,
-        custom: { distance: 200 }
+        custom: { distance: 200 },
       },
       introOut: {
         type: "fadeOut",
         duration: 15,
         easing: { type: "inOut", base: "ease" },
-        custom: { distance: 900 }
+        custom: { distance: 900 },
       },
-      introExitFrame: 80
+      introExitFrame: 80,
     },
     main: {
       title: {
@@ -986,45 +1034,45 @@ var templateAnimations = {
         duration: 30,
         easing: { type: "inOut", base: "ease" },
         delay: 0,
-        custom: { distance: 200 }
+        custom: { distance: 200 },
       },
       copyIn: {
         type: "fadeIn",
         duration: 10,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
+        delay: 200,
       },
       copyOut: {
         type: "fadeOut",
         duration: 15,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
-      }
+        delay: 200,
+      },
     },
     outro: {
       copyIn: {
         type: "fadeIn",
         duration: 1e3,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
+        delay: 200,
       },
       copyOut: {
         type: "fadeOut",
         duration: 1e3,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
-      }
-    }
+        delay: 200,
+      },
+    },
   },
   container: {
     main: {
       parent: {
         containerIn: {
-          type: "fadeIn"
+          type: "fadeIn",
         },
         containerOut: {
-          type: "fadeOut"
-        }
+          type: "fadeOut",
+        },
       },
       itemContainer: {
         containerIn: {
@@ -1032,17 +1080,17 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: "105%"
-          }
+            distance: "105%",
+          },
         },
         containerOut: {
           type: "fadeOut",
           easing: { type: "inOut", base: "ease" },
           duration: 20,
           custom: {
-            distance: "105%"
-          }
-        }
+            distance: "105%",
+          },
+        },
       },
       itemContainerOuter: {
         containerIn: {
@@ -1050,12 +1098,12 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: 200
-          }
+            distance: 200,
+          },
         },
         containerOut: {
-          type: "fadeOut"
-        }
+          type: "fadeOut",
+        },
       },
       itemContainerInner: {
         containerIn: {
@@ -1063,12 +1111,12 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 10,
           custom: {
-            distance: 100
-          }
+            distance: 100,
+          },
         },
         containerOut: {
-          type: "fadeOut"
-        }
+          type: "fadeOut",
+        },
       },
       itemContainerSecondary: {
         containerIn: {
@@ -1076,41 +1124,36 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: 200
-          }
+            distance: 200,
+          },
         },
         containerOut: {
-          type: "fadeOut"
-        }
-      }
-    }
+          type: "fadeOut",
+        },
+      },
+    },
   },
   transition: {
     Main: {
       type: "none",
       direction: "none",
-      durationInFrames: 15
-    }
-  }
+      durationInFrames: 15,
+    },
+  },
 };
 
 // src/templates/variants/cnsw/index.tsx
 import { jsx as jsx6 } from "react/jsx-runtime";
 var CNSW = ({ data }) => {
-  return /* @__PURE__ */ jsx6(
-    BaseTemplate,
-    {
-      data,
-      settings: cnswTheme,
-      introComponent: CNSWIntro,
-      outroComponent: CNSWOutro,
-      backgroundComponent: CNSWBackground,
-      mainComponentLayout: CNSWMain,
-      animations: templateAnimations
-    }
-  );
+  return /* @__PURE__ */ jsx6(BaseTemplate, {
+    data,
+    settings: cnswTheme,
+    introComponent: CNSWIntro,
+    outroComponent: CNSWOutro,
+    backgroundComponent: CNSWBackground,
+    mainComponentLayout: CNSWMain,
+    animations: templateAnimations,
+  });
 };
-export {
-  CNSW
-};
+export { CNSW };
 //# sourceMappingURL=cnsw-S3ERMTO7.mjs.map

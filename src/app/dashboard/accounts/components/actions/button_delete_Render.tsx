@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useDeleteRenderMutation } from "@/hooks/renders/useDeleteRender";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -13,17 +13,25 @@ import {
 } from "@/components/ui/dialog";
 import { useAccountQuery } from "@/hooks/accounts/useAccountQuery";
 
-export default function DeleteRenderButton() {
+type DeleteRenderButtonProps = {
+  accountId?: number;
+  /** Where to navigate after a successful delete (e.g. account overview). */
+  redirectHref?: string;
+};
+
+export default function DeleteRenderButton({
+  accountId,
+  redirectHref,
+}: DeleteRenderButtonProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
-  const { renderID, accountID } = useParams(); // Ensure these parameters exist in the route
-  const basePath = pathname.split("/").slice(0, 4).join("/");
+  const { renderID } = useParams();
+  const accountIdStr =
+    accountId !== undefined && accountId !== null ? String(accountId) : undefined;
 
-  const { mutate: deleteRender, isPending } = useDeleteRenderMutation(
-    renderID as string
-  );
-  const { refetch } = useAccountQuery(accountID as string);
+  const { mutate: deleteRender, isPending } =
+    useDeleteRenderMutation(accountIdStr);
+  const { refetch } = useAccountQuery(accountIdStr ?? "");
 
   const handleDeleteRender = () => {
     if (!renderID) {
@@ -34,9 +42,14 @@ export default function DeleteRenderButton() {
     deleteRender(renderID as string, {
       onSuccess: async () => {
         console.log(`Render ${renderID} deleted successfully.`);
-        await refetch();
-        // Optionally redirect or refresh the page
-        router.push(`${basePath}/${accountID}`); // Replace with the desired path
+        if (accountIdStr) {
+          await refetch();
+        }
+        if (redirectHref) {
+          router.push(redirectHref);
+        } else {
+          router.push("/dashboard/renders");
+        }
       },
       onError: (error) => {
         console.error("Failed to delete render:", error);

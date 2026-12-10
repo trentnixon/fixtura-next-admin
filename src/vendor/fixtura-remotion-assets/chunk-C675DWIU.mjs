@@ -4,7 +4,7 @@ import {
   resolveOverlayMatchContextTokens,
   resolveOverlayModeSurfaceVars,
   resolveOverlayPerformanceAreaSurface,
-  useThemeContext
+  useThemeContext,
 } from "./chunk-XZD6VZGQ.mjs";
 
 // src/templates/variants/scoreline/theme/layout.ts
@@ -12,20 +12,20 @@ var scorelineLayout = {
   heights: {
     asset: 1088,
     header: 140,
-    footer: 112
+    footer: 112,
   },
   spacing: {
     section: "space-y-0",
-    item: "space-y-0"
+    item: "space-y-0",
   },
   padding: {
     container: "p-0",
     section: "py-0",
-    item: "py-0"
+    item: "py-0",
   },
   borderRadius: {
-    container: "rounded-none"
-  }
+    container: "rounded-none",
+  },
 };
 
 // src/templates/variants/scoreline/theme/mode.ts
@@ -34,46 +34,46 @@ var scorelineMode = {
     container: {
       background: "transparent",
       backgroundAlt: "#f3f0ea",
-      backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+      backgroundTransparent: "rgba(255, 255, 255, 0.5)",
     },
     text: {
       title: "#080b0d",
-      copy: "#080b0d"
-    }
+      copy: "#080b0d",
+    },
   },
   lightAlt: {
     container: {
       background: "transparent",
       backgroundAlt: "#f3f0ea",
-      backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+      backgroundTransparent: "rgba(255, 255, 255, 0.5)",
     },
     text: {
       title: "#ffffff",
-      copy: "#080b0d"
-    }
+      copy: "#080b0d",
+    },
   },
   dark: {
     container: {
       background: "#080b0d",
       backgroundAlt: "#1a1a1a",
-      backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+      backgroundTransparent: "rgba(0, 0, 0, 0.5)",
     },
     text: {
       title: "#ffffff",
-      copy: "#ffffff"
-    }
+      copy: "#ffffff",
+    },
   },
   darkAlt: {
     container: {
       background: "#080b0d",
       backgroundAlt: "#1a1a1a",
-      backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+      backgroundTransparent: "rgba(0, 0, 0, 0.5)",
     },
     text: {
       title: "#080b0d",
-      copy: "#ffffff"
-    }
-  }
+      copy: "#ffffff",
+    },
+  },
 };
 
 // src/compositions/cricket/utils/scoreline/scorelineCanvasStyle.ts
@@ -101,7 +101,7 @@ function parseHex(input) {
   return {
     r: Number.parseInt(hex.slice(1, 3), 16),
     g: Number.parseInt(hex.slice(3, 5), 16),
-    b: Number.parseInt(hex.slice(5, 7), 16)
+    b: Number.parseInt(hex.slice(5, 7), 16),
   };
 }
 function relativeLuminance({ r, g, b }) {
@@ -116,7 +116,7 @@ function mixRgb(a, b, weightA) {
   return {
     r: Math.round(a.r * w + b.r * (1 - w)),
     g: Math.round(a.g * w + b.g * (1 - w)),
-    b: Math.round(a.b * w + b.b * (1 - w))
+    b: Math.round(a.b * w + b.b * (1 - w)),
   };
 }
 function toRgbString(rgb) {
@@ -141,17 +141,30 @@ function pickOnSurface(surface, ink, paper) {
   return relativeLuminance(surface) > 0.45 ? ink : paper;
 }
 function separateSimilarColors(primary, secondary, ink) {
-  if (Math.abs(relativeLuminance(primary) - relativeLuminance(secondary)) < 0.12) {
+  if (
+    Math.abs(relativeLuminance(primary) - relativeLuminance(secondary)) < 0.12
+  ) {
     return [primary, mixRgb(secondary, ink, 0.35)];
   }
   return [primary, secondary];
 }
 function deriveScorelineThemeVars(theme = {}) {
   var _a, _b, _c, _d, _e, _f;
-  const ink = (_b = parseHex((_a = theme.ink) != null ? _a : SCORELINE_DEFAULT_INK)) != null ? _b : parseHex(SCORELINE_DEFAULT_INK);
-  const paper = (_d = parseHex((_c = theme.paper) != null ? _c : SCORELINE_DEFAULT_PAPER)) != null ? _d : parseHex(SCORELINE_DEFAULT_PAPER);
-  let primary = (_e = parseHex(theme.primary)) != null ? _e : parseHex("#ff0000");
-  let secondary = (_f = parseHex(theme.secondary)) != null ? _f : parseHex("#004de2");
+  const ink =
+    (_b = parseHex((_a = theme.ink) != null ? _a : SCORELINE_DEFAULT_INK)) !=
+    null
+      ? _b
+      : parseHex(SCORELINE_DEFAULT_INK);
+  const paper =
+    (_d = parseHex(
+      (_c = theme.paper) != null ? _c : SCORELINE_DEFAULT_PAPER,
+    )) != null
+      ? _d
+      : parseHex(SCORELINE_DEFAULT_PAPER);
+  let primary =
+    (_e = parseHex(theme.primary)) != null ? _e : parseHex("#ff0000");
+  let secondary =
+    (_f = parseHex(theme.secondary)) != null ? _f : parseHex("#004de2");
   [primary, secondary] = separateSimilarColors(primary, secondary, ink);
   const surfacePrimary = ensureSurfaceColor(primary, ink);
   const surfaceSecondary = ensureSurfaceColor(secondary, ink);
@@ -169,18 +182,22 @@ function deriveScorelineThemeVars(theme = {}) {
     onSurface: toRgbString(onSurface),
     contrastScore: toRgbString(onSurface),
     contrastTeam: onDark ? "rgb(255 255 255 / 92%)" : "rgb(8 11 13 / 92%)",
-    contrastMetaOnSurface: onDark ? "rgb(255 255 255 / 58%)" : "rgb(8 11 13 / 58%)",
+    contrastMetaOnSurface: onDark
+      ? "rgb(255 255 255 / 58%)"
+      : "rgb(8 11 13 / 58%)",
     onSurfaceMuted: onDark ? "rgb(255 255 255 / 72%)" : "rgb(8 11 13 / 72%)",
     onSurfaceLabel: onDark ? "rgb(255 255 255 / 68%)" : "rgb(8 11 13 / 68%)",
     accentOnLightPrimary: toRgbString(accentOnLight(primary, ink)),
     accentOnLightSecondary: toRgbString(accentOnLight(secondary, ink)),
-    onDark
+    onDark,
   };
 }
 
 // src/compositions/cricket/utils/scoreline/resolveScorelineOverlayTokens.ts
-var resolveScorelinePerformanceAreaSurface = resolveOverlayPerformanceAreaSurface;
-var resolveScorelineLadderRowSurface = (selectedPalette) => resolveOverlayPerformanceAreaSurface(selectedPalette);
+var resolveScorelinePerformanceAreaSurface =
+  resolveOverlayPerformanceAreaSurface;
+var resolveScorelineLadderRowSurface = (selectedPalette) =>
+  resolveOverlayPerformanceAreaSurface(selectedPalette);
 var resolveScorelineLeaderboardHeroRowSurface = resolveOverlayHeroRowSurface;
 var resolveScorelineRosterRowSurface = resolveOverlayHeroRowSurface;
 
@@ -200,7 +217,7 @@ var getScorelineCanvasStyle = (primary, secondary) => {
     "--on-surface-label": theme.onSurfaceLabel,
     "--accent-on-light-primary": theme.accentOnLightPrimary,
     "--accent-on-light-secondary": theme.accentOnLightSecondary,
-    "--texture-noise-url": `url("${staticFile("textures/fine-noise.svg")}")`
+    "--texture-noise-url": `url("${staticFile("textures/fine-noise.svg")}")`,
   };
 };
 var useScorelineCanvasStyle = () => {
@@ -210,35 +227,38 @@ var useScorelineCanvasStyle = () => {
   const copyNoBg = selectedPalette.text.onContainer.copyNoBg;
   const matchContext = useMemo(
     () => resolveOverlayMatchContextTokens(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const modeSurfaces = useMemo(
     () => resolveOverlayModeSurfaceVars(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const containerCopy = useMemo(
     () => resolveOverlayContainerCopyTokens(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const performanceAreaSurface = useMemo(
     () => resolveScorelinePerformanceAreaSurface(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const ladderRowSurface = useMemo(
     () => resolveScorelineLadderRowSurface(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const leaderboardHeroRowSurface = useMemo(
     () => resolveScorelineLeaderboardHeroRowSurface(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   const rosterRowSurface = useMemo(
     () => resolveScorelineRosterRowSurface(selectedPalette),
-    [selectedPalette]
+    [selectedPalette],
   );
   return useMemo(
     () => ({
-      ...getScorelineCanvasStyle(colors == null ? void 0 : colors.primary, colors == null ? void 0 : colors.secondary),
+      ...getScorelineCanvasStyle(
+        colors == null ? void 0 : colors.primary,
+        colors == null ? void 0 : colors.secondary,
+      ),
       background: "transparent",
       "--container-background": modeSurfaces.containerBackground,
       "--container-background-alt": modeSurfaces.containerBackgroundAlt,
@@ -259,11 +279,13 @@ var useScorelineCanvasStyle = () => {
       "--match-context-text": matchContext.text,
       "--match-context-accent": matchContext.accent,
       "--on-container-copy-no-bg": copyNoBg,
-      "--on-container-copy-no-bg-muted": tinycolor(copyNoBg).setAlpha(0.68).toRgbString(),
+      "--on-container-copy-no-bg-muted": tinycolor(copyNoBg)
+        .setAlpha(0.68)
+        .toRgbString(),
       "--performance-area-surface": performanceAreaSurface,
       "--ladder-row-surface": ladderRowSurface,
       "--leaderboard-hero-row-surface": leaderboardHeroRowSurface,
-      "--roster-row-surface": rosterRowSurface
+      "--roster-row-surface": rosterRowSurface,
     }),
     [
       colors == null ? void 0 : colors.primary,
@@ -277,14 +299,10 @@ var useScorelineCanvasStyle = () => {
       rosterRowSurface,
       matchContext,
       modeSurfaces,
-      performanceAreaSurface
-    ]
+      performanceAreaSurface,
+    ],
   );
 };
 
-export {
-  scorelineLayout,
-  scorelineMode,
-  useScorelineCanvasStyle
-};
+export { scorelineLayout, scorelineMode, useScorelineCanvasStyle };
 //# sourceMappingURL=chunk-C675DWIU.mjs.map

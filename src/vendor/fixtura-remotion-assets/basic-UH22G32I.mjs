@@ -1,9 +1,5 @@
-import {
-  OneColumn
-} from "./chunk-FX2LHCMC.mjs";
-import {
-  VerticalStackTitleLogoName
-} from "./chunk-42Q3FJK7.mjs";
+import { OneColumn } from "./chunk-FX2LHCMC.mjs";
+import { VerticalStackTitleLogoName } from "./chunk-42Q3FJK7.mjs";
 import {
   AnimatedImage,
   AnimatedText,
@@ -16,7 +12,7 @@ import {
   calculateMainHeaderExitFrame,
   useAnimationContext,
   useThemeContext,
-  useVideoDataContext
+  useVideoDataContext,
 } from "./chunk-XZD6VZGQ.mjs";
 import {
   OUTRO_PAGE_DURATION_FRAMES,
@@ -24,7 +20,7 @@ import {
   OUTRO_PAGE_LOGO_STAGGER_FRAMES,
   OUTRO_SPONSOR_PAGE_SIZE,
   buildOutroSponsorSequence,
-  chunkSponsors
+  chunkSponsors,
 } from "./chunk-YK56TEJF.mjs";
 
 // src/templates/variants/basic/theme.ts
@@ -33,199 +29,206 @@ var basicTheme = {
   // ===== FONT CONFIGURATION =====
   fonts: {
     title: {
-      family: "Heebo"
+      family: "Heebo",
     },
     subtitle: {
-      family: "Heebo"
+      family: "Heebo",
     },
     copy: {
-      family: "Heebo"
-    }
+      family: "Heebo",
+    },
   },
   // ===== COMPONENT STYLES =====
   // Ready-to-use style objects for components
   componentStyles: {
     // Title component styles
     title: {
-      className: "text-9xl font-black tracking-tight leading-none text-center m-0 px-4"
+      className:
+        "text-9xl font-black tracking-tight leading-none text-center m-0 px-4",
     },
     // Title small component styles
     titleSmall: {
-      className: "text-6xl font-black tracking-tight leading-none text-center m-0 px-4"
+      className:
+        "text-6xl font-black tracking-tight leading-none text-center m-0 px-4",
     },
     // Subtitle component styles
     subtitle: {
-      className: "text-6xl font-black tracking-normal leading-none text-center m-0 px-4"
+      className:
+        "text-6xl font-black tracking-normal leading-none text-center m-0 px-4",
     },
     // Body text component styles
     bodyText: {
-      className: "text-xl font-normal tracking-normal leading-relaxed"
+      className: "text-xl font-normal tracking-normal leading-relaxed",
     },
     // Player name component styles
     playerName: {
-      className: "text-3xl font-black tracking-tight leading-tight"
+      className: "text-3xl font-black tracking-tight leading-tight",
     },
     // Score component styles
     score: {
-      className: "text-6xl font-black tracking-tight leading-tight"
+      className: "text-6xl font-black tracking-tight leading-tight",
     },
     // Team name component styles
     teamName: {
-      className: "text-4xl font-black tracking-tight leading-tight"
+      className: "text-4xl font-black tracking-tight leading-tight",
     },
     // Label component styles
     label: {
-      className: "text-lg font-medium tracking-normal leading-snug"
+      className: "text-lg font-medium tracking-normal leading-snug",
     },
     // Ladder label component styles
     ladderGradeLabel: {
-      className: "text-2xl font-medium tracking-normal leading-snug"
+      className: "text-2xl font-medium tracking-normal leading-snug",
     },
     ladderTeamName: {
-      className: "text-3xl font-medium tracking-normal leading-snug"
+      className: "text-3xl font-medium tracking-normal leading-snug",
     },
     ladderTeamPoints: {
-      className: "text-3xl font-medium tracking-normal leading-snug"
+      className: "text-3xl font-medium tracking-normal leading-snug",
     },
     Top5PlayerName: {
-      className: "text-5xl font-black  tracking-wide leading-snug"
+      className: "text-5xl font-black  tracking-wide leading-snug",
     },
     Top5PlayerTeam: {
-      className: "text-2xl font-semibold opacity-80 tracking-wider leading-tight"
+      className:
+        "text-2xl font-semibold opacity-80 tracking-wider leading-tight",
     },
     Top5PlayerScore: {
-      className: "text-7xl font-black  tracking-normal leading-tight mr-4"
+      className: "text-7xl font-black  tracking-normal leading-tight mr-4",
     },
     Top5PlayerScoreSuffix: {
-      className: "text-2xl font-black  tracking-wide leading-none"
+      className: "text-2xl font-black  tracking-wide leading-none",
     },
     TeamOfTheWeekPlayerName: {
-      className: "text-3xl font-bold tracking-tighter leading-none"
+      className: "text-3xl font-bold tracking-tighter leading-none",
     },
     TeamOfTheWeekTeam: {
-      className: "text-xs font-normal tracking-wider leading-tight"
+      className: "text-xs font-normal tracking-wider leading-tight",
     },
     TeamOfTheWeekType: {
-      className: "text-md font-bold uppercase tracking-wider leading-none"
+      className: "text-md font-bold uppercase tracking-wider leading-none",
     },
     TeamOfTheWeekStat: {
-      className: "text-4xl font-bold tracking-tight leading-none"
+      className: "text-4xl font-bold tracking-tight leading-none",
     },
     ResultScore: {
-      className: "text-7xl font-bold tracking-normal leading-none"
+      className: "text-7xl font-bold tracking-normal leading-none",
     },
     ResultScoreFirstInnings: {
-      className: "text-[1.8rem] font-bold tracking-normal leading-none"
+      className: "text-[1.8rem] font-bold tracking-normal leading-none",
     },
     ResultScoreYetToBat: {
-      className: "text-3xl font-bold  tracking-wider py-6"
+      className: "text-3xl font-bold  tracking-wider py-6",
     },
     ResultTeamName: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug"
+      className: "text-2xl font-semibold  tracking-wider leading-snug",
     },
     ResultPlayerName: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug"
+      className: "text-2xl font-semibold  tracking-wider leading-snug",
     },
     ResultPlayerScore: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug"
+      className: "text-2xl font-semibold  tracking-wider leading-snug",
     },
     ResultSyntax: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug py-4 ml-4"
+      className:
+        "text-2xl font-semibold  tracking-wider leading-snug py-4 ml-4",
     },
     ResultFixtureResult: {
-      className: "text-4xl font-normal text-center  tracking-wider leading-snug italic"
+      className:
+        "text-4xl font-normal text-center  tracking-wider leading-snug italic",
     },
     ResultMetaData: {
-      className: "text-xl font-semibold  tracking-wider leading-snug"
+      className: "text-xl font-semibold  tracking-wider leading-snug",
     },
     ResultStatementShort: {
-      className: "text-3xl font-semibold  tracking-wider leading-snug py-2 px-16"
+      className:
+        "text-3xl font-semibold  tracking-wider leading-snug py-2 px-16",
     },
     ResultStatementText: {
-      className: "text-3xl font-semibold  tracking-wider leading-snug "
+      className: "text-3xl font-semibold  tracking-wider leading-snug ",
     },
     ResultVS: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug"
+      className: "text-2xl font-semibold  tracking-wider leading-snug",
     },
     RosterPlayerName: {
-      className: "text-3xl font-bold  tracking-wider leading-snug"
+      className: "text-3xl font-bold  tracking-wider leading-snug",
     },
     metadataSmall: {
-      className: "text-2xl font-normal  tracking-wider leading-snug"
+      className: "text-2xl font-normal  tracking-wider leading-snug",
     },
     metadataMedium: {
-      className: "text-2xl font-semibold  tracking-wider leading-snug"
+      className: "text-2xl font-semibold  tracking-wider leading-snug",
     },
     metadataLarge: {
-      className: "text-2xl font-semibold  tracking-widest leading-snug"
-    }
+      className: "text-2xl font-semibold  tracking-widest leading-snug",
+    },
   },
   // ===== LAYOUT CONFIGURATION =====
   layout: {
     heights: {
       asset: 1010,
       header: 190,
-      footer: 150
+      footer: 150,
     },
     spacing: {
       section: "space-y-8",
-      item: "space-y-4"
+      item: "space-y-4",
     },
     padding: {
       container: "p-8",
       section: "py-6",
-      item: "py-2"
+      item: "py-2",
     },
     borderRadius: {
-      container: "rounded-none"
-    }
+      container: "rounded-none",
+    },
   },
   mode: {
     light: {
       container: {
         background: "#fff",
         backgroundAlt: "#f0f0f0",
-        backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+        backgroundTransparent: "rgba(255, 255, 255, 0.5)",
       },
       text: {
         title: "#000",
-        copy: "#000"
-      }
+        copy: "#000",
+      },
     },
     lightAlt: {
       container: {
         background: "#fff",
         backgroundAlt: "#f0f0f0",
-        backgroundTransparent: "rgba(255, 255, 255, 0.5)"
+        backgroundTransparent: "rgba(255, 255, 255, 0.5)",
       },
       text: {
         title: "#fff",
-        copy: "#000"
-      }
+        copy: "#000",
+      },
     },
     dark: {
       container: {
         background: "#000",
         backgroundAlt: "#1a1a1a",
-        backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+        backgroundTransparent: "rgba(0, 0, 0, 0.5)",
       },
       text: {
         title: "#fff",
-        copy: "#fff"
-      }
+        copy: "#fff",
+      },
     },
     darkAlt: {
       container: {
         background: "#000",
         backgroundAlt: "#1a1a1a",
-        backgroundTransparent: "rgba(0, 0, 0, 0.5)"
+        backgroundTransparent: "rgba(0, 0, 0, 0.5)",
       },
       text: {
         title: "#000",
-        copy: "#fff"
-      }
-    }
-  }
+        copy: "#fff",
+      },
+    },
+  },
 };
 
 // src/templates/variants/basic/components/BasicIntro.tsx
@@ -237,61 +240,56 @@ var BasicIntro = () => {
   const TextAnimations = animations.text.intro;
   const LogoAnimations = animations.image.intro.logo;
   const { fontClasses } = useThemeContext();
-  return /* @__PURE__ */ jsx(
-    VerticalStackTitleLogoName,
-    {
-      alignment: "center",
-      Logo: /* @__PURE__ */ jsx("div", { className: "w-full h-full flex justify-center py-8 items-center max-h-[500px] max-w-[500px]", children: /* @__PURE__ */ jsx(
-        AnimatedImage,
-        {
-          src: ((_a = club.logo) == null ? void 0 : _a.url) || "",
-          alt: club.name,
-          width: "auto",
-          height: "auto",
-          fit: "contain",
-          animation: LogoAnimations.introIn,
-          exitAnimation: LogoAnimations.introOut,
-          exitFrame: LogoAnimations.introExitFrame
-        }
-      ) }),
-      Title: /* @__PURE__ */ jsx("div", { className: "overflow-hidden mb-4", children: /* @__PURE__ */ jsx(
-        AnimatedText,
-        {
-          textAlign: "center",
-          type: "title",
-          variant: "onContainerTitle",
-          letterAnimation: "word",
-          animation: TextAnimations.mainTitle,
-          exitAnimation: TextAnimations.introOut,
-          exitFrame: TextAnimations.introExitFrame,
-          fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
-          children: metadata.title
-        }
-      ) }),
-      Name: /* @__PURE__ */ jsx("div", { className: "overflow-hidden", children: /* @__PURE__ */ jsx(
-        AnimatedText,
-        {
-          type: "subtitle",
-          textAlign: "center",
-          variant: "onContainerTitle",
-          letterAnimation: "word",
-          animation: TextAnimations.clubName,
-          exitAnimation: TextAnimations.introOut,
-          exitFrame: TextAnimations.introExitFrame,
-          fontFamily: (_c = fontClasses.subtitle) == null ? void 0 : _c.family,
-          children: club.name
-        }
-      ) }),
-      PrimarySponsor: /* @__PURE__ */ jsx(
-        IntroPrimarySponsors,
-        {
-          introIn: LogoAnimations.introIn,
-          introOut: LogoAnimations.introOut,
-          introExitFrame: LogoAnimations.introExitFrame
-        }
-      )
-    }
-  );
+  return /* @__PURE__ */ jsx(VerticalStackTitleLogoName, {
+    alignment: "center",
+    Logo: /* @__PURE__ */ jsx("div", {
+      className:
+        "w-full h-full flex justify-center py-8 items-center max-h-[500px] max-w-[500px]",
+      children: /* @__PURE__ */ jsx(AnimatedImage, {
+        src: ((_a = club.logo) == null ? void 0 : _a.url) || "",
+        alt: club.name,
+        width: "auto",
+        height: "auto",
+        fit: "contain",
+        animation: LogoAnimations.introIn,
+        exitAnimation: LogoAnimations.introOut,
+        exitFrame: LogoAnimations.introExitFrame,
+      }),
+    }),
+    Title: /* @__PURE__ */ jsx("div", {
+      className: "overflow-hidden mb-4",
+      children: /* @__PURE__ */ jsx(AnimatedText, {
+        textAlign: "center",
+        type: "title",
+        variant: "onContainerTitle",
+        letterAnimation: "word",
+        animation: TextAnimations.mainTitle,
+        exitAnimation: TextAnimations.introOut,
+        exitFrame: TextAnimations.introExitFrame,
+        fontFamily: (_b = fontClasses.title) == null ? void 0 : _b.family,
+        children: metadata.title,
+      }),
+    }),
+    Name: /* @__PURE__ */ jsx("div", {
+      className: "overflow-hidden",
+      children: /* @__PURE__ */ jsx(AnimatedText, {
+        type: "subtitle",
+        textAlign: "center",
+        variant: "onContainerTitle",
+        letterAnimation: "word",
+        animation: TextAnimations.clubName,
+        exitAnimation: TextAnimations.introOut,
+        exitFrame: TextAnimations.introExitFrame,
+        fontFamily: (_c = fontClasses.subtitle) == null ? void 0 : _c.family,
+        children: club.name,
+      }),
+    }),
+    PrimarySponsor: /* @__PURE__ */ jsx(IntroPrimarySponsors, {
+      introIn: LogoAnimations.introIn,
+      introOut: LogoAnimations.introOut,
+      introExitFrame: LogoAnimations.introExitFrame,
+    }),
+  });
 };
 
 // src/templates/variants/basic/components/BasicOutro.tsx
@@ -311,11 +309,10 @@ var GRID_SETTINGS = {
   chunkSize: OUTRO_SPONSOR_PAGE_SIZE,
   sequenceDurationInFrames: OUTRO_PAGE_DURATION_FRAMES,
   logoExitFrame: OUTRO_PAGE_LOGO_EXIT_FRAME,
-  logoDelayIncrement: OUTRO_PAGE_LOGO_STAGGER_FRAMES
+  logoDelayIncrement: OUTRO_PAGE_LOGO_STAGGER_FRAMES,
 };
-var SponsorGrid = ({ sponsors, LogoAnimations }) => /* @__PURE__ */ jsx2(
-  "div",
-  {
+var SponsorGrid = ({ sponsors, LogoAnimations }) =>
+  /* @__PURE__ */ jsx2("div", {
     className: "grid justify-center items-center w-full h-full",
     style: {
       gridTemplateColumns: `repeat(${GRID_SETTINGS.columns}, minmax(0, 1fr))`,
@@ -323,43 +320,42 @@ var SponsorGrid = ({ sponsors, LogoAnimations }) => /* @__PURE__ */ jsx2(
       gap: GRID_SETTINGS.gap,
       maxWidth: GRID_SETTINGS.containerMaxWidth,
       maxHeight: GRID_SETTINGS.containerMaxHeight,
-      gridAutoRows: "1fr"
+      gridAutoRows: "1fr",
     },
-    children: sponsors.filter((sponsor) => sponsor.logo && sponsor.logo.url).map((sponsor, idx) => {
-      var _a;
-      return /* @__PURE__ */ jsx2(
-        "div",
-        {
-          className: "flex items-center justify-center w-full h-full",
-          style: {
-            aspectRatio: GRID_SETTINGS.cellAspectRatio,
-            maxWidth: GRID_SETTINGS.cellMaxSize,
-            maxHeight: GRID_SETTINGS.cellMaxSize,
-            padding: GRID_SETTINGS.cellPadding
-          },
-          children: /* @__PURE__ */ jsx2(
-            AnimatedImage,
-            {
+    children: sponsors
+      .filter((sponsor) => sponsor.logo && sponsor.logo.url)
+      .map((sponsor, idx) => {
+        var _a;
+        return /* @__PURE__ */ jsx2(
+          "div",
+          {
+            className: "flex items-center justify-center w-full h-full",
+            style: {
+              aspectRatio: GRID_SETTINGS.cellAspectRatio,
+              maxWidth: GRID_SETTINGS.cellMaxSize,
+              maxHeight: GRID_SETTINGS.cellMaxSize,
+              padding: GRID_SETTINGS.cellPadding,
+            },
+            children: /* @__PURE__ */ jsx2(AnimatedImage, {
               src: sponsor.logo.url,
               alt: sponsor.name || "",
               width: "100%",
               height: "100%",
               fit: "contain",
               animation: LogoAnimations.introIn,
-              exitAnimation: (_a = LogoAnimations.exitAnimation) != null ? _a : LogoAnimations.introOut,
+              exitAnimation:
+                (_a = LogoAnimations.exitAnimation) != null
+                  ? _a
+                  : LogoAnimations.introOut,
               animationDelay: idx * GRID_SETTINGS.logoDelayIncrement,
-              exitFrame: GRID_SETTINGS.logoExitFrame
-            }
-          )
-        },
-        `${sponsor.id}_${idx}`
-      );
-    })
-  }
-);
-var BasicOutro = ({
-  doesAccountHaveSponsors
-}) => {
+              exitFrame: GRID_SETTINGS.logoExitFrame,
+            }),
+          },
+          `${sponsor.id}_${idx}`,
+        );
+      }),
+  });
+var BasicOutro = ({ doesAccountHaveSponsors }) => {
   var _a, _b;
   const { sponsors } = useVideoDataContext();
   const { animations } = useAnimationContext();
@@ -368,22 +364,27 @@ var BasicOutro = ({
     return null;
   }
   const sponsorsArray = buildOutroSponsorSequence({
-    primary: (_a = sponsors == null ? void 0 : sponsors.primary) != null ? _a : [],
-    general: (_b = sponsors == null ? void 0 : sponsors.general) != null ? _b : []
+    primary:
+      (_a = sponsors == null ? void 0 : sponsors.primary) != null ? _a : [],
+    general:
+      (_b = sponsors == null ? void 0 : sponsors.general) != null ? _b : [],
   });
   const groups = chunkSponsors(sponsorsArray, GRID_SETTINGS.chunkSize);
   const sequences = groups.map((group) => ({
-    content: /* @__PURE__ */ jsx2(AbsoluteFill, { className: "flex flex-col justify-center items-center", children: /* @__PURE__ */ jsx2(SponsorGrid, { sponsors: group, LogoAnimations }) }),
-    durationInFrames: GRID_SETTINGS.sequenceDurationInFrames
+    content: /* @__PURE__ */ jsx2(AbsoluteFill, {
+      className: "flex flex-col justify-center items-center",
+      children: /* @__PURE__ */ jsx2(SponsorGrid, {
+        sponsors: group,
+        LogoAnimations,
+      }),
+    }),
+    durationInFrames: GRID_SETTINGS.sequenceDurationInFrames,
   }));
-  return /* @__PURE__ */ jsx2(
-    TransitionSeriesWrapper,
-    {
-      sequences,
-      transitionType: "none",
-      timing: { type: "linear", durationInFrames: 1 }
-    }
-  );
+  return /* @__PURE__ */ jsx2(TransitionSeriesWrapper, {
+    sequences,
+    transitionType: "none",
+    timing: { type: "linear", durationInFrames: 1 },
+  });
 };
 
 // src/templates/variants/basic/components/BasicBackground.tsx
@@ -406,56 +407,51 @@ var BasicMainHeader = () => {
   const exitFrame = calculateMainHeaderExitFrame(timings);
   const OrgLogo = () => {
     var _a2;
-    return /* @__PURE__ */ jsx4("div", { className: "w-full h-full flex justify-center items-center ", children: /* @__PURE__ */ jsx4("div", { className: "w-full h-full flex justify-center items-center rounded-none max-h-[120px] max-w-[150px]", children: /* @__PURE__ */ jsx4(
-      AnimatedImage,
-      {
-        src: (_a2 = club.logo) == null ? void 0 : _a2.url,
-        width: "auto",
-        height: "auto",
-        fit: "contain",
-        className: "rounded-none",
-        animation: LogoAnimations.introIn,
-        exitAnimation: LogoAnimations.introOut,
-        exitFrame
-      }
-    ) }) });
+    return /* @__PURE__ */ jsx4("div", {
+      className: "w-full h-full flex justify-center items-center ",
+      children: /* @__PURE__ */ jsx4("div", {
+        className:
+          "w-full h-full flex justify-center items-center rounded-none max-h-[120px] max-w-[150px]",
+        children: /* @__PURE__ */ jsx4(AnimatedImage, {
+          src: (_a2 = club.logo) == null ? void 0 : _a2.url,
+          width: "auto",
+          height: "auto",
+          fit: "contain",
+          className: "rounded-none",
+          animation: LogoAnimations.introIn,
+          exitAnimation: LogoAnimations.introOut,
+          exitFrame,
+        }),
+      }),
+    });
   };
-  return /* @__PURE__ */ jsx4(
-    TwoColumnHeaderTitle,
-    {
-      height: heights.header,
-      alignment: "start",
-      Logo: isAccountClub ? null : /* @__PURE__ */ jsx4(OrgLogo, {}),
-      Title: /* @__PURE__ */ jsx4(
-        AnimatedText,
-        {
-          textAlign: "center",
-          type: "subtitle",
-          variant: "onContainerTitle",
-          letterAnimation: "none",
-          animation: TextAnimations.title,
-          exitAnimation: TextAnimations.copyOut,
-          exitFrame,
-          fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family,
-          children: metadata.title
-        }
-      ),
-      Name: /* @__PURE__ */ jsx4(
-        AnimatedText,
-        {
-          fontFamily: (_b = fontClasses.subtitle) == null ? void 0 : _b.family,
-          type: "subtitle",
-          textAlign: "right",
-          variant: "onContainerTitle",
-          letterAnimation: "word",
-          animation: TextAnimations.title,
-          exitAnimation: TextAnimations.copyOut,
-          exitFrame,
-          children: club.name
-        }
-      )
-    }
-  );
+  return /* @__PURE__ */ jsx4(TwoColumnHeaderTitle, {
+    height: heights.header,
+    alignment: "start",
+    Logo: isAccountClub ? null : /* @__PURE__ */ jsx4(OrgLogo, {}),
+    Title: /* @__PURE__ */ jsx4(AnimatedText, {
+      textAlign: "center",
+      type: "subtitle",
+      variant: "onContainerTitle",
+      letterAnimation: "none",
+      animation: TextAnimations.title,
+      exitAnimation: TextAnimations.copyOut,
+      exitFrame,
+      fontFamily: (_a = fontClasses.title) == null ? void 0 : _a.family,
+      children: metadata.title,
+    }),
+    Name: /* @__PURE__ */ jsx4(AnimatedText, {
+      fontFamily: (_b = fontClasses.subtitle) == null ? void 0 : _b.family,
+      type: "subtitle",
+      textAlign: "right",
+      variant: "onContainerTitle",
+      letterAnimation: "word",
+      animation: TextAnimations.title,
+      exitAnimation: TextAnimations.copyOut,
+      exitFrame,
+      children: club.name,
+    }),
+  });
 };
 
 // src/templates/variants/basic/components/BasicMain.tsx
@@ -474,15 +470,15 @@ var templateAnimations = {
           duration: 15,
           delay: 0,
           easing: { type: "inOut", base: "ease" },
-          custom: { distance: 100 }
+          custom: { distance: 100 },
         },
         introOut: {
           type: "fadeOut",
           duration: 15,
-          easing: { type: "inOut", base: "ease" }
+          easing: { type: "inOut", base: "ease" },
         },
-        introExitFrame: 60
-      }
+        introExitFrame: 60,
+      },
     },
     main: {
       title: {
@@ -492,14 +488,14 @@ var templateAnimations = {
             duration: 30,
             delay: 0,
             easing: { type: "inOut", base: "ease" },
-            custom: { distance: 100 }
+            custom: { distance: 100 },
           },
           introOut: {
             type: "fadeOut",
             duration: 15,
-            easing: { type: "inOut", base: "ease" }
-          }
-        }
+            easing: { type: "inOut", base: "ease" },
+          },
+        },
       },
       item: {
         logo: {
@@ -508,15 +504,15 @@ var templateAnimations = {
             duration: 30,
             delay: 0,
             easing: { type: "inOut", base: "ease" },
-            custom: { distance: 100 }
+            custom: { distance: 100 },
           },
           itemOut: {
             type: "fadeOut",
             duration: 15,
-            easing: { type: "inOut", base: "ease" }
-          }
-        }
-      }
+            easing: { type: "inOut", base: "ease" },
+          },
+        },
+      },
     },
     sponsor: {
       logo: {
@@ -525,15 +521,15 @@ var templateAnimations = {
           duration: 10,
           delay: 0,
           easing: { type: "inOut", base: "ease" },
-          custom: { distance: 100 }
+          custom: { distance: 100 },
         },
         introOut: {
           type: "fadeOut",
           duration: 5,
-          easing: { type: "inOut", base: "ease" }
-        }
-      }
-    }
+          easing: { type: "inOut", base: "ease" },
+        },
+      },
+    },
   },
   text: {
     intro: {
@@ -542,21 +538,21 @@ var templateAnimations = {
         duration: 15,
         easing: { type: "inOut", base: "ease" },
         delay: 0,
-        custom: { distance: 100 }
+        custom: { distance: 100 },
       },
       clubName: {
         type: "fadeInUp",
         duration: 15,
         easing: { type: "inOut", base: "ease" },
         delay: 3,
-        custom: { distance: 100 }
+        custom: { distance: 100 },
       },
       introOut: {
         type: "fadeOutUp",
         duration: 15,
-        easing: { type: "inOut", base: "ease" }
+        easing: { type: "inOut", base: "ease" },
       },
-      introExitFrame: 60
+      introExitFrame: 60,
     },
     main: {
       title: {
@@ -564,45 +560,45 @@ var templateAnimations = {
         duration: 30,
         easing: { type: "inOut", base: "ease" },
         delay: 0,
-        custom: { distance: 200 }
+        custom: { distance: 200 },
       },
       copyIn: {
         type: "typewriter",
         duration: 10,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
+        delay: 200,
       },
       copyOut: {
         type: "fadeOut",
         duration: 15,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
-      }
+        delay: 200,
+      },
     },
     outro: {
       copyIn: {
         type: "typewriter",
         duration: 1e3,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
+        delay: 200,
       },
       copyOut: {
         type: "fadeOut",
         duration: 10,
         easing: { type: "inOut", base: "ease" },
-        delay: 200
-      }
-    }
+        delay: 200,
+      },
+    },
   },
   container: {
     main: {
       parent: {
         containerIn: {
-          type: "none"
+          type: "none",
         },
         containerOut: {
-          type: "none"
-        }
+          type: "none",
+        },
       },
       itemContainer: {
         containerIn: {
@@ -610,17 +606,17 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: "105%"
-          }
+            distance: "105%",
+          },
         },
         containerOut: {
           type: "slideOutBottom",
           easing: { type: "inOut", base: "ease" },
           duration: 20,
           custom: {
-            distance: "105%"
-          }
-        }
+            distance: "105%",
+          },
+        },
       },
       itemContainerOuter: {
         containerIn: {
@@ -628,17 +624,17 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: 200
-          }
+            distance: 200,
+          },
         },
         containerOut: {
           type: "slideOutBottom",
           easing: { type: "inOut", base: "ease" },
           duration: 20,
           custom: {
-            distance: "105%"
-          }
-        }
+            distance: "105%",
+          },
+        },
       },
       itemContainerInner: {
         containerIn: {
@@ -646,17 +642,17 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: 200
-          }
+            distance: 200,
+          },
         },
         containerOut: {
           type: "slideOutBottom",
           easing: { type: "inOut", base: "ease" },
           duration: 20,
           custom: {
-            distance: "105%"
-          }
-        }
+            distance: "105%",
+          },
+        },
       },
       itemContainerSecondary: {
         containerIn: {
@@ -664,46 +660,41 @@ var templateAnimations = {
           easing: { type: "inOut", base: "ease" },
           duration: 15,
           custom: {
-            distance: 200
-          }
+            distance: 200,
+          },
         },
         containerOut: {
           type: "slideOutBottom",
           easing: { type: "inOut", base: "ease" },
           duration: 20,
           custom: {
-            distance: "105%"
-          }
-        }
-      }
-    }
+            distance: "105%",
+          },
+        },
+      },
+    },
   },
   transition: {
     Main: {
       type: "none",
       direction: "none",
-      durationInFrames: 15
-    }
-  }
+      durationInFrames: 15,
+    },
+  },
 };
 
 // src/templates/variants/basic/index.tsx
 import { jsx as jsx6 } from "react/jsx-runtime";
 var Basic = ({ data }) => {
-  return /* @__PURE__ */ jsx6(
-    BaseTemplate,
-    {
-      data,
-      settings: basicTheme,
-      introComponent: BasicIntro,
-      outroComponent: BasicOutro,
-      backgroundComponent: BasicBackground,
-      mainComponentLayout: BasicMain,
-      animations: templateAnimations
-    }
-  );
+  return /* @__PURE__ */ jsx6(BaseTemplate, {
+    data,
+    settings: basicTheme,
+    introComponent: BasicIntro,
+    outroComponent: BasicOutro,
+    backgroundComponent: BasicBackground,
+    mainComponentLayout: BasicMain,
+    animations: templateAnimations,
+  });
 };
-export {
-  Basic
-};
+export { Basic };
 //# sourceMappingURL=basic-UH22G32I.mjs.map

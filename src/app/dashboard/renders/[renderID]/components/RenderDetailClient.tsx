@@ -243,7 +243,10 @@ export default function RenderDetailClient() {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-          <DeleteRenderButton />
+          <DeleteRenderButton
+            accountId={accountId}
+            redirectHref={accountHref ?? undefined}
+          />
         </div>
       </CreatePageTitle>
 
